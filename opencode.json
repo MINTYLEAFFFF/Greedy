@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ocean-qwen4/qwen4-35b",
+  "providers": {
+    "ocean-qwen4": {
+      "name": "Ocean Qwen4",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://if7ibkc6kyg3ooiidsrczx3kxu0miusn.lambda-url.us-east-2.on.aws/v1",
+        "apiKey": "pXk1MSEuHC5S7Ou5tfdVh8ENOnpay9vs9q6gmjgn"
+      },
+      "headers": {
+        "x-api-key": "pXk1MSEuHC5S7Ou5tfdVh8ENOnpay9vs9q6gmjgn"
+      },
+      "models": {
+        "qwen4-35b": {
+          "name": "Qwen4 35B"
+        }
+      }
+    }
+  }
+}

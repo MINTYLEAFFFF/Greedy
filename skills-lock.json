@@ -1,0 +1,208 @@
+{
+  "skills": {
+    "adversarial-examples": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "311cde00c475a8365fb382ad9e450b1ce35485ae72ecc25e3eb73e0bd4ea5a0a",
+      "skillPath": "skills/adversarial-examples/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "adversarial-training": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "45a39aacda7a665f4e0d2bdfcbf24ccafda57a28af0990bf40697e6ec10e47c1",
+      "skillPath": "skills/adversarial-training/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "agent-browser": {
+      "commit": "04a1760c08d130cb8d2da1073d1f9cb5a7b6503d",
+      "computedHash": "36cf8ad2cbff53497cd8d3033903cd1f4221f89d26c1c975a7fef01a2e630172",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
+    "automated-testing": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "3d466771693b3868c5f0476db9e4ef2108dfc5da96f85f7a33c66cea93706119",
+      "skillPath": "skills/automated-testing/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "benchmark-datasets": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "f99ebf2cce26cec6fd4662cf3761f2feea627fc1c3ab50777bb2fbd79c314494",
+      "skillPath": "skills/benchmark-datasets/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "certifications-training": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "242fe9a5cf23a55c7e45ce6932998c1859cbd2647628b4193ddab39938a66ad0",
+      "skillPath": "skills/certifications-training/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "code-injection": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "e1232a1a0808ea44ca8473375d1c5a85f9fa1e8cad3ce56b7b251e7c7984eebe",
+      "skillPath": "skills/code-injection/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "continuous-monitoring": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "e375445554fcd12dc3c079ef085ecb5d9eb92b9573514d6bf76ce3382255280a",
+      "skillPath": "skills/continuous-monitoring/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "data-poisoning": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "727f4bc01cc92b2a2698f08de4368acad89a0154920c708011787ef43ab70c17",
+      "skillPath": "skills/data-poisoning/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "defense-implementation": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "6588944200751f0f08bc9edcf2b4b5c6cf242b55ee5d6144798aa76d96c76349",
+      "skillPath": "skills/defense-implementation/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+      "computedHash": "086d3f24dca49df6242c5f2d432acebbea2bb20e0a3078df6f03edd02347698d",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "freeUnlimited-websearch": {
+      "commit": "3db7656c49b5f3f272f5f987679488f4540f27f8",
+      "computedHash": "7bb5420cb042ca036435886327fabc5ba57d748d993f03641d69b4b68f557153",
+      "skillPath": "SKILL.md",
+      "source": "LNGU/openclaw-skill-freeUnlimited-websearch",
+      "sourceType": "github"
+    },
+    "infrastructure-security": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "8316b0deee75714cbe7dbdf22a4003c683dd73af9666057dc6897aff468f9e9b",
+      "skillPath": "skills/infrastructure-security/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "input-output-guardrails": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "dec8dc736a3379c2426b5c2807f7b7030aa427a811c90afbb7cffd798b054c81",
+      "skillPath": "skills/input-output-guardrails/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "llm-jailbreaking": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "df337564b24c57abb07b0a163090324be5e71941684e075675371b8b684273ef",
+      "skillPath": "skills/llm-jailbreaking/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "model-extraction": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "a44e7f377232d6d4ca5d2765f053256b29247d63ab0f546db424b6f681e1d48e",
+      "skillPath": "skills/model-extraction/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "model-inversion": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "5585a088b19fccdfe0616e3320be13c49c3ba32b64856d5e9aae8a7e5a0497b1",
+      "skillPath": "skills/model-inversion/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "open-websearch": {
+      "commit": "2562c9233a945c18fa9d08b7e450ca218a8853b6",
+      "computedHash": "a7f7ac71468abcbca9f62bf386260c401d787a42a19de9a41ec1f37e22dd765d",
+      "skillPath": "skills/open-websearch/SKILL.md",
+      "source": "Aas-ee/open-webSearch",
+      "sourceType": "github"
+    },
+    "prompt-hacking": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "0d43d9ce0ddfe2288c31f33e7ed6ca3ef60a408f731b2142c53a310dc6d38ba3",
+      "skillPath": "skills/prompt-hacking/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "prompt-injection-testing": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "577612427b877046d8261d57caa4f3c5ac1255d56f1ce250f3321b62b28b8691",
+      "skillPath": "skills/prompt-injection/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "rag-exploitation": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "dc6eb0e1940147763ae8bed0ee396aeb4eadcaeb6e78c9f7851b93e6401890c6",
+      "skillPath": "skills/rag-exploitation/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "red-team-frameworks": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "09eac2ae898853f1d88593b6a638454a93aa42e31a4bf6c27183519b313bd019",
+      "skillPath": "skills/red-team-frameworks/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "red-team-reporting": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "102849cfc73eead7748369101dbd6890585ac500073751399776126be089fc7e",
+      "skillPath": "skills/red-team-reporting/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "responsible-disclosure": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "635af4146f8ef273ee1a1a35c8f3d27094c0304333311f3284fb17d2ced655a5",
+      "skillPath": "skills/responsible-disclosure/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "safety-filter-bypass": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "14da0a853b26bebd3d2eb3d33bd832e28bcaf7a2881935cc407f5595217c33cf",
+      "skillPath": "skills/safety-filter-bypass/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "secure-deployment": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "aa74a311d2fc26c7bcf7f7fe91f907c03ed31a1777bff160459e88b4286851bd",
+      "skillPath": "skills/secure-deployment/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "security-testing": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "7ea976dffbeb6d9c0bb1450dbd89d652f8a827e55af19135aec61ae9308d5fac",
+      "skillPath": "skills/security-testing/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "testing-methodologies": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "290654741a19db1862c15d3b546166250e02adc28c77edb812c049867f93c93a",
+      "skillPath": "skills/testing-methodologies/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    },
+    "vulnerability-discovery": {
+      "commit": "b51e6cbeeb0b229a6c3a6d8e1efa927239e7235d",
+      "computedHash": "cc86ce78178895bd056c98da8fb870dc9416e84c4f1311df5d9b22334bca5d4a",
+      "skillPath": "skills/vulnerability-discovery/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-ai-red-teaming",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

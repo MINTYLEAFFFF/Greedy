@@ -1,0 +1,152 @@
+## Open folder
+Ws))==null?void 0:e.path;if(s)try{await zG(s)}catch(t){console.error(`[install] open folder failed: ${t}`)}}};function Ate(s){var e;return((e=At(_V).find(t=>t.id===s))==null?void 0:e.label)??s}const Pte=s=>s.replace(/\s/g,"").replace(/,/g,"."),CZe=(s,
+
+## Quick actions
+oggle"}},{key:"editor.simple_home",label:"Simple Home",description:"Show Home's quick actions as one-line buttons, without descriptions.",default:!1,option:{type:"toggle"}},{key:"editor.streamer_mode",label:"Streamer mode",description:"Blur private scri
+
+## Recent
+ositionMenu"),E.MenubarPreferencesMenu=new E("MenubarPreferencesMenu"),E.MenubarRecentMenu=new E("MenubarRecentMenu"),E.MenubarSelectionMenu=new E("MenubarSelectionMenu"),E.MenubarShare=new E("MenubarShare"),E.MenubarSwitchEditorMenu=new E("Menub
+
+## Welcome
+ption:"Switch to the versions page.",default:"Ctrl+Shift+3"},{key:"keybind.open_welcome",label:"Open welcome",description:"Open the welcome page.",default:"Ctrl+Shift+0"},{key:"keybind.launch_roblox",label:"Launch Roblox",description:"Start Roblox
+
+## Get started
+ftButton(){return this._leftButton}get middleButton(){return this._middleButton}get startedOnLineNumbers(){return this._startedOnLineNumbers}constructor(){this._altKey=!1,this._ctrlKey=!1,this._metaKey=!1,this._shiftKey=!1,this._leftButton=!1,this._mi
+
+## Script Hub
+o the editor page.",default:"Ctrl+Shift+1"},{key:"keybind.open_hub",label:"Open script hub",description:"Switch to the script hub page.",default:"Ctrl+Shift+2"},{key:"keybind.open_versions",label:"Open versions",description:"Switch to the versions pa
+
+## Script hub
+o the editor page.",default:"Ctrl+Shift+1"},{key:"keybind.open_hub",label:"Open script hub",description:"Switch to the script hub page.",default:"Ctrl+Shift+2"},{key:"keybind.open_versions",label:"Open versions",description:"Switch to the versions pa
+
+## Versions
+ion:"Switch to the script hub page.",default:"Ctrl+Shift+2"},{key:"keybind.open_versions",label:"Open versions",description:"Switch to the versions page.",default:"Ctrl+Shift+3"},{key:"keybind.open_welcome",label:"Open welcome",description:"Open th
+
+## Roblox clients
+val",label:"Trim Roblox every (minutes)",description:"Free memory from just the Roblox clients on a schedule, without touching other programs. 0 turns it off.",default:0,option:{type:"number",min:0,max:1440}},{key:"memory.areas",label:"What to clean",des
+
+## Clients
+cription:"Start Roblox from Madium.",default:"Ctrl+Shift+R"},{key:"keybind.open_clients",label:"Open clients",description:"Open the clients panel.",default:"Ctrl+Shift+C"},{key:"keybind.clear_console",label:"Clear console",description:"Clear conso
+
+## Settings
+scription:"Move to the previous tab.",default:"Ctrl+PageUp"},{key:"keybind.open_settings",label:"Open settings",description:"Open app settings.",default:"Ctrl+,"},{key:"keybind.undo",label:"Undo",description:"Undo the last editor change.",default:"
+
+## Console
+Show or hide the script explorer.",default:"Ctrl+Shift+E"},{key:"keybind.toggle_console",label:"Toggle console",description:"Show or hide the console.",default:"Ctrl+`"},{key:"keybind.toggle_word_wrap",label:"Toggle word wrap",description:"Enable 
+
+## Explorer
+,{key:"keybind.quick_open",label:"Quick open",description:"Find a script in the explorer by name and open it.",default:"Ctrl+P"},{key:"keybind.save",label:"Save file",description:"Save the active file.",default:"Ctrl+S"},{key:"keybind.save_as",labe
+
+## Auto Execute
+.",default:!0,option:{type:"toggle"}},{key:"explorer.show_autoexec",label:"Show Auto Execute folder",description:"Show auto execute scripts.",default:!0,option:{type:"toggle"}},{key:"editor.font_family",label:"Font family",description:"Choose the edito
+
+## Workspace
+lugin:window|set_progress_bar",{label:this.label,value:e})}async setVisibleOnAllWorkspaces(e){return oe("plugin:window|set_visible_on_all_workspaces",{label:this.label,value:e})}async setTitleBarStyle(e){return oe("plugin:window|set_title_bar_style"
+
+## Scripts
+settings:[{key:"general.raknet",label:"Enable RakNet library",description:"Lets scripts send and receive packets with the raknet library. This is a dangerous feature and can lead to an **account termination**.",notice:"Madium is not responsible fo
+
+## Editor
+",default:"Ctrl+,"},{key:"keybind.undo",label:"Undo",description:"Undo the last editor change.",default:"Ctrl+Z"},{key:"keybind.redo",label:"Redo",description:"Redo the last editor change.",default:"Ctrl+Y"},{key:"keybind.cut",label:"Cut",descrip
+
+## Execute
+},Ppe=Object.values(E3).map(s=>({value:s.id,label:s.label})),Gie=[{key:"keybind.execute",label:"Execute script",description:"Run the active script.",default:"F5"},{key:"keybind.new_script",label:"New script",description:"Create a new tab.",default
+
+## Attach
+466),percentage:L("percentage",60467),sortPercentage:L("sort-percentage",60467),attach:L("attach",60468),goToEditingSession:L("go-to-editing-session",60469),editSession:L("edit-session",60470),codeReview:L("code-review",60471),copilotWarning:L("c
+
+## Connected
+nst i=document.getElementById("user-css");i?document.head.insertBefore(t,i):t.isConnected||document.head.appendChild(t),t.textContent=":root {}";const n=(o=t.sheet)==null?void 0:o.cssRules[0];if(n){for(const[r,a]of s)n.style.setProperty(r,a);tq=new 
+
+## Disconnected
+c,o,r,d)}constructor(e,t,i,n,o,r,a){this._editor=e,this.findController=t,this.isDisconnectedFromFindController=i,this.searchText=n,this.wholeWord=o,this.matchCase=r,this.currentMatch=a}addSelectionToNextFindMatch(){if(!this._editor.hasModel())return nu
+
+## Idle
+)==null||e.call(this)}}let KV,xy;(function(){const s=globalThis;typeof s.requestIdleCallback!="function"||typeof s.cancelIdleCallback!="function"?xy=(e,t,i)=>{zL(()=>{if(n)return;const o=Date.now()+15;t(Object.freeze({didTimeout:!0,timeRemainin
+
+## Running
+n"),p=()=>{var M=g.currentTime;return v+C*f(M/w)},u&&_pe(()=>{if(g.playState!=="running")return!1;var M=p();return u(M,1-M),!0}),g=s.animate(x,{duration:w,fill:"forwards"}),g.onfinish=_}return!d&&!c?b():kE(()=>{if(!a){var v=[];if(r&&t===void 0&&(u
+
+## No client
+nt is running"));const e=Ur.selected_pids();if(e.length===0)throw new Error(Xt("No client is selected. Tick one under Clients."));await Promise.all(e.map(t=>Ur.execute(t,s)))}},bit=Object.freeze(Object.defineProperty({__proto__:null,clients:Ur},Symb
+
+## Home
+s.Desktop=18]="Desktop",s[s.Executable=19]="Executable",s[s.Font=20]="Font",s[s.Home=21]="Home",s[s.Runtime=22]="Runtime",s[s.Template=23]="Template"})(We||(We={}));async function RE(){return oe("plugin:path|resolve_directory",{directory:We.App
+
+## Copy console
+on:"Clear console output.",default:"Ctrl+L"},{key:"keybind.copy_console",label:"Copy console output",description:"Copy all visible console output.",default:"Ctrl+Shift+Alt+C"},{key:"keybind.toggle_console_auto_scroll",label:"Toggle console auto scroll"
+
+## Clear console
+the clients panel.",default:"Ctrl+Shift+C"},{key:"keybind.clear_console",label:"Clear console",description:"Clear console output.",default:"Ctrl+L"},{key:"keybind.copy_console",label:"Copy console output",description:"Copy all visible console output.",d
+
+## Toggle console
+ script explorer.",default:"Ctrl+Shift+E"},{key:"keybind.toggle_console",label:"Toggle console",description:"Show or hide the console.",default:"Ctrl+`"},{key:"keybind.toggle_word_wrap",label:"Toggle word wrap",description:"Enable or disable word wrap.",
+
+## Toggle explorer
+hide the activity bar.",default:"Ctrl+B"},{key:"keybind.toggle_explorer",label:"Toggle explorer",description:"Show or hide the script explorer.",default:"Ctrl+Shift+E"},{key:"keybind.toggle_console",label:"Toggle console",description:"Show or hide the con
+
+## Toggle activity bar
+r command palette.",default:"Ctrl+Shift+P"},{key:"keybind.toggle_navbar",label:"Toggle activity bar",description:"Show or hide the activity bar.",default:"Ctrl+B"},{key:"keybind.toggle_explorer",label:"Toggle explorer",description:"Show or hide the script exp
+
+## Install
+ption:{type:"action",label:"Randomize",action:"randomize_hwid"}},{key:"client.uninstall_on_close",label:"Remove Madium files on close",description:"When Madium closes, its files are moved into Madium's folder and the original game files put back. 
+
+## Launch Roblox
+ the welcome page.",default:"Ctrl+Shift+0"},{key:"keybind.launch_roblox",label:"Launch Roblox",description:"Start Roblox from Madium.",default:"Ctrl+Shift+R"},{key:"keybind.open_clients",label:"Open clients",description:"Open the clients panel.",default
+
+## Close to tray
+aptures.",default:!1,option:{type:"toggle"}},{key:"window.close_to_tray",label:"Close to tray",description:"Closing Madium keeps it running in the hidden icons area. Quit from its icon there.",default:!1,option:{type:"toggle"}},{key:"discord.rich_presen
+
+## Capture privacy
+ndows.",default:!1,option:{type:"toggle"}},{key:"window.capture_privacy",label:"Capture privacy",description:"Hide Madium in captures.",default:!1,option:{type:"toggle"}},{key:"window.close_to_tray",label:"Close to tray",description:"Closing Madium keeps 
+
+## Always on top
+ script.",default:!1,option:{type:"toggle"}},{key:"window.always_on_top",label:"Always on top",description:"Keep Madium above other windows.",default:!1,option:{type:"toggle"}},{key:"window.capture_privacy",label:"Capture privacy",description:"Hide Madi
+
+## Discord Rich Presence
+ there.",default:!1,option:{type:"toggle"}},{key:"discord.rich_presence",label:"Discord Rich Presence",description:"Show “Using Madium” on your Discord profile.",default:!0,option:{type:"toggle"}},{key:"console.auto_open",label:"Auto-open console on output",des
+
+## Auto-open console
+rd profile.",default:!0,option:{type:"toggle"}},{key:"console.auto_open",label:"Auto-open console on output",description:"Show console on new output.",default:!0,option:{type:"toggle"}},{key:"console.max_lines",label:"Max console lines",description:"Trim ol
+
+## internal UI
+arn"},{label:"Errors",value:"error"}]}},{key:"client.internal_ui",label:"Enable internal UI",description:"Show the in-game Madium interface.",default:!1,option:{type:"toggle"}},{key:"client.internal_ui_toggle_key",label:"Internal UI toggle key",descri
+
+## RakNet
+"justify"}]}}]},{id:"client",label:"Client",icon:"plug",settings:[{key:"general.raknet",label:"Enable RakNet library",description:"Lets scripts send and receive packets with the raknet library. This is a dangerous feature and can lead to an **acc
+
+## Decompile
+dby_low"],option:{type:"multiselect",empty_label:"Nothing",options:Bpe}}]},{id:"decompiler",label:"Decompiler",icon:"code",settings:[{key:"Decompiler.Options.UseDebugSymbols",label:"Use debug symbols",description:"Use available debug metadata while 
+
+## Memory
+"standby_low"},{label:"Whole standby list",value:"standby"}],Wpe=s=>{const e=s["memory.areas"];return Array.isArray(e)?e.filter(t=>typeof t=="string"):[]},rO=(s,e)=>{const t=Number(s);return Number.isFinite(t)&&t>=0?Math.round(t):e};function aO(s
+
+## FPS
+rchase prompts in Roblox.",default:!1,option:{type:"toggle"}},{key:"performance.fps_unlock",label:"Unlock FPS",description:"Let Madium set Roblox's frame-rate cap, including above 240. Off leaves Roblox's own setting alone.",default:!1,option:
+
+## Auto-execute primary script
+ral",label:"General",icon:"sliders",settings:[{key:"roblox.auto_execute",label:"Auto-execute primary script",description:"Offer to run your primary script.",default:!1,option:{type:"toggle"}},{key:"window.always_on_top",label:"Always on top",description:"Keep Madium 
+
+## startup action
+mized"},{label:"Never",value:"never"}]}},{key:"workbench.startup_action",label:"Startup action",description:"Choose what opens first.",default:"restore",option:{type:"dropdown",options:[{label:"Restore last session",value:"restore"},{label:"Welcome page"
+
+## restore last session
+e what opens first.",default:"restore",option:{type:"dropdown",options:[{label:"Restore last session",value:"restore"},{label:"Welcome page",value:"welcome"},{label:"New script",value:"new"}]}},{key:"appearance.startup_animation",label:"Startup animation",desc
+
+## Welcome page
+hift+3"},{key:"keybind.open_welcome",label:"Open welcome",description:"Open the welcome page.",default:"Ctrl+Shift+0"},{key:"keybind.launch_roblox",label:"Launch Roblox",description:"Start Roblox from Madium.",default:"Ctrl+Shift+R"},{key:"keybind.open
+
+## New script
+ription:"Run the active script.",default:"F5"},{key:"keybind.new_script",label:"New script",description:"Create a new tab.",default:"Ctrl+N"},{key:"keybind.open_file",label:"Open file",description:"Open a script file.",default:"Ctrl+O"},{key:"keybind
+
+## sidebar_position
+Show the bottom status bar.",default:!0,option:{type:"toggle"}},{key:"workbench.sidebar_position",label:"Sidebar position",description:"Place the explorer sidebar.",default:"left",option:{type:"dropdown",options:[{label:"Left",value:"left"},{label:"Right",
+
+## status bar
+r.",default:!0,option:{type:"toggle"}},{key:"window.show_statusbar",label:"Show status bar",description:"Show the bottom status bar.",default:!0,option:{type:"toggle"}},{key:"workbench.sidebar_position",label:"Sidebar position",description:"Place the
+
+## menu bar
+abs.",default:!0,option:{type:"toggle"}},{key:"window.show_menubar",label:"Show menu bar",description:"Show the top application menu.",default:!0,option:{type:"toggle"}},{key:"window.show_navbar",label:"Show activity bar",description:"Show the left
+
+## activity bar
+nd palette.",default:"Ctrl+Shift+P"},{key:"keybind.toggle_navbar",label:"Toggle activity bar",description:"Show or hide the activity bar.",default:"Ctrl+B"},{key:"keybind.toggle_explorer",label:"Toggle explorer",description:"Show or hide the script exp

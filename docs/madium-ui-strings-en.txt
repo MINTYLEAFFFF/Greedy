@@ -1,0 +1,1380 @@
+Updating multi-instance setting
+Multi-instance is available on Windows
+Multiple Roblox clients can run together
+Enabled, but the Roblox singleton holder is not active
+Disabled; Roblox uses normal single-client behavior
+{launched} of {total} started
+Never launched
+Roblox Accounts
+{count} running
+Launch separate Roblox sessions from one place
+Multi-instance
+Add account
+Search accounts
+Sort accounts
+Recently used
+Clear visible selection
+Select visible accounts
+{count} selected
+Select accounts for a launch queue
+Target override · place ID or game URL
+Clear target override
+Launch {count} selected
+Launch selected
+Loading accounts…
+No Roblox accounts yet
+Sign in through Roblox or add a session cookie. Credentials stay in the native account store.
+Add your first account
+No accounts match this view
+Clear filters
+Deselect {name}
+Select {name}
+Roblox home
+Running · PID #{pid}
+Session expired
+Roblox install auto-detect
+Add Roblox account
+Use Roblox sign-in or paste an existing session cookie.
+Roblox sign-in
+Session cookie
+Main, Farmer, Trader…
+Default target
+Place ID or game URL
+What this account is for
+Waiting for Roblox sign-in
+Finish signing in in the window that opened.
+Madium opens a private Roblox login window and stores the resulting session after Roblox verifies it.
+.ROBLOSECURITY cookie
+Paste the full cookie value
+The cookie is verified before being saved and never returned to the interface.
+Waiting…
+Continue with Roblox
+Edit {name}
+Account alias
+Personal note
+Place ID, game URL, or placeId:jobId
+Save changes
+Remove account?
+{name} will be removed from Madium. Its Roblox client will be closed if it is running.
+This account
+Paste a Roblox session cookie first
+Choose a Roblox installation first
+Enable multi-instance first
+Launching account
+Select an idle account with a valid session
+Launch queue finished
+Open Versions to select or install Roblox.
+Turn on Multi-instance to keep another Roblox client open.
+Turn on Multi-instance before launching more than one account.
+Sort by
+Reset all
+Search {name}…
+{shown} of {total}
+{count} results
+Featured scripts
+Popular scripts from trusted sources
+Some sources couldn't load
+Loading {name}…
+Try again
+Nothing matches these filters
+No scripts found
+Reset filters
+Loading more…
+End of results
+Run or Edit
+This script ranked highly across Madium's sources. Open it first if you want to review it.
+This script comes from a community source. Open it in the editor if you want to review it before running it.
+Copy report
+Execute now
+Couldn't open the script
+Couldn't run the script
+Report copied
+Filter by launcher
+All launchers
+Show only
+Kill Roblox
+Search version hash…
+{count} installed
+Install a Roblox version
+Presets:
+Installed versions
+No Roblox versions installed yet
+Install a version above to continue.
+No versions match these filters.
+Madium supports Roblox {version} — this build can't be patched
+Open install folder
+Download Roblox {version}, the build this Madium release supports
+Download compatible
+Madium supports Roblox {supported}, this build is {build}
+Install the Madium files into this build
+Roblox launchers
+{installed} installed · {available} available
+Launcher clients wrap Roblox with extra features. Install one, then pick it when downloading a version.
+No launcher clients here
+Show all
+Installed · ready as launch target
+Latest release
+Available to install
+Not available
+Visit {name} website
+Uninstall {name}
+Install {name}
+Uninstall {name}?
+This removes {name} and every Roblox version installed through it.
+This action cannot be undone.
+Invalid version
+Starting download
+Downloading the latest compatible Roblox
+That version hash couldn't be found on the Roblox CDN.
+Client attached
+Couldn't close client
+Roblox isn't running
+{count} checked
+Couldn't change multi-instance
+Couldn't load accounts
+Account added
+Couldn't add account
+Roblox sign-in failed
+Account updated
+Couldn't update account
+Account removed
+Couldn't remove account
+Couldn't verify account
+Accounts refreshed
+Couldn't launch account
+Multi-instance enabled
+Multi-instance disabled
+New Roblox launches can stay open together.
+Roblox will return to single-client behavior.
+Installing {name}…
+{name} installed
+Couldn't install {name}
+Uninstalling {name}…
+{name} uninstalled
+Couldn't uninstall {name}
+Launching {name}…
+{name} is ready
+Couldn't launch {name}
+Download complete
+Download cancelled
+Download failed
+Version removed
+Couldn't remove version
+Roblox closed
+Waiting for Roblox to open
+Verified only
+No key system
+Not patched
+All versions
+Try again. If it keeps failing, copy the report and send it to support.
+Install the supported Roblox version, then try again.
+Close Roblox, then try again.
+Download the files again.
+Check your connection, then try again.
+Choose the Roblox version folder that contains RobloxPlayerBeta.exe.
+This script didn't return any content.
+Unknown or invalid version
+Resize sidebar
+Resize console
+Toggle auto-scroll
+Copy line
+Close clients panel
+Close panel
+Close client
+Refresh {name}
+Verify all saved sessions
+Verify session
+Edit account
+Remove account
+Open in editor
+Search settings
+Clear search
+Reset preferences?
+Restores app and editor preferences. Themes, CSS, and media stay intact.
+Reset preferences
+Current seed: {seed}
+Press keys
+Unbind shortcut
+Search results
+No settings match your search.
+Reset all keybinds
+Custom CSS
+MCP server
+Extracting…
+Madium installed
+Unknown version
+Set up Madium
+Madium for Windows
+Update available
+Close setup
+Setup progress
+Don't have a supported build?
+Download the version Madium is built for.
+Downloading…
+This Roblox build isn't supported
+Download the supported build before installing.
+Roblox closes while files are added
+An antivirus exclusion is added for the Madium files
+You can uninstall or reinstall any time from Versions
+What's new in v{version}
+Choose folder
+Find Roblox
+Installing…
+Reinstall files
+Install files
+Check again
+Launch Roblox
+Roblox found
+Find your Roblox install
+Installing Madium
+Install Madium files
+Ready to go
+A few things need attention
+New script
+Customize Layout
+Restore default layout
+Close layout popup
+Menu Bar
+Activity Bar
+Primary Side Bar
+Status Bar
+Primary Side Bar Position
+Panel Alignment
+Full Screen
+Zen Mode
+Restore original files
+Visit website
+just now
+{n}m ago
+{n}h ago
+{n}d ago
+Welcome to Madium
+Time expires {date}
+Account active
+Account time
+Sign in
+{time} left
+Start with a blank file.
+Script Hub
+Browse community scripts.
+Launching…
+Quick actions
+Open file…
+Install or repair Madium
+Appearance & themes
+Join the Discord
+No scripts run yet.
+Community, updates and support live in the
+Not a Roblox installation
+Roblox installation selected
+Launching Roblox…
+Select your Roblox installation folder
+Roblox is ready
+Couldn't launch Roblox
+Patching Roblox…
+Installing Madium files…
+Restoring Roblox…
+Roblox patched
+Couldn't patch Roblox
+Madium files installed
+Couldn't install the Madium files
+Roblox restored
+Couldn't restore Roblox
+No client
+1 client · connecting
+{count} clients · connecting
+1 connected
+{count} connected
+Search files...
+Search…
+Auto-scroll on
+Auto-scroll off
+No console output yet
+No matching output
+Redirected print, warn and runtime errors will appear here.
+Spaces: {n}
+Close tab?
+Toggle Activity Bar
+Toggle Explorer
+Toggle Console
+Filter level
+Copy output
+Clear console
+Hide console
+Open a script before executing
+No Roblox client is running
+Execution failed
+Couldn't save file
+Couldn't copy to the clipboard
+Auto-execute primary script
+Offer to run your primary script.
+Always on top
+Keep Madium above other windows.
+Capture privacy
+Hide Madium in captures.
+Auto-open console on output
+Show console on new output.
+Max console lines
+Trim oldest lines when exceeded.
+Hardware acceleration
+Use the GPU for rendering.
+FPS cap
+Limit app rendering speed.
+Startup action
+Choose what opens first.
+Restore last session
+Welcome page
+Startup animation
+Play the Madium intro when the app opens.
+Restore tabs
+Reopen your last tabs.
+Show menu bar
+Show the top application menu.
+Show activity bar
+Show the left activity bar.
+Show status bar
+Show the bottom status bar.
+Sidebar position
+Place the explorer sidebar.
+Sidebar width
+Set explorer width.
+Panel alignment
+Place the console panel.
+Redirect output
+Send client print, warn, and error output to the Madium console.
+Enable internal UI
+Show the in-game Madium interface.
+Keep the client from being kicked for inactivity.
+Purchase prompts
+Allow MarketplaceService purchase prompts in Roblox.
+HWID Seed
+Randomize the HWIDs sent to the client and emulator.
+Use debug symbols
+Use available debug metadata while rebuilding the script.
+Restore type hints
+Recover Luau type information when it is available.
+Restore template strings
+Rebuild interpolated strings instead of concatenations.
+Separate logical sections
+Add spacing between distinct blocks of recovered code.
+Align to original lines
+Keep recovered statements near their original source lines.
+Descriptive local names
+Infer readable names for local variables.
+Aggressive naming
+Apply inferred names even when confidence is lower.
+Prefer named functions
+Use named function declarations where possible.
+Flatten terminal branches
+Simplify branches that return or terminate immediately.
+Evaluate static strings
+Resolve string expressions whose result is already known.
+Recover compound assignments
+Restore operators such as += and -= when possible.
+Local lifetime threshold
+Maximum lifetime used when deciding whether locals share a scope.
+Module suffix
+Suffix added to recovered module names. Leave empty to disable it.
+Wrap conditions
+Wrap long conditional expressions to the preferred line width.
+Terminate statements
+Add statement terminators to generated code.
+End with newline
+Finish generated files with a newline.
+Function annotations
+Include available function annotations in the output.
+Annotate function names
+Include recovered function names in annotations.
+Annotate source lines
+Include original source-line information.
+Annotate captured values
+Describe captured values in function annotations.
+Indent size
+Number of spaces used for each indentation level.
+Preferred line width
+Target width for generated lines. Zero disables the limit.
+Maximum inline arguments
+Maximum arguments kept on one line.
+Table layout
+Argument layout
+Trailing commas
+Table brace spacing
+Pad non-empty
+Always padded
+String quotes
+Else-if style
+Annotation placement
+Separate lines
+Capture detail
+Names and capture kinds
+Names only
+Show script explorer
+Show the explorer sidebar.
+Show Library folder
+Show saved library scripts.
+Show Scripts folder
+Show your scripts folder.
+Show Workspace folder
+Show workspace files.
+Show Auto Execute folder
+Show auto execute scripts.
+Font family
+Choose the editor font.
+Font size
+Set editor text size.
+Tab size
+Set spaces per tab.
+Font ligatures
+Use joined code symbols.
+Smooth scrolling
+Soften editor scrolling.
+Show code overview.
+Word wrap
+Wrap long lines.
+Line numbers
+Show gutter numbers.
+Line height
+Vertical spacing between lines.
+Cursor style
+Shape of the text cursor.
+Line (thin)
+Block outline
+Underline (thin)
+Cursor blinking
+Animation style for the cursor.
+Sticky scroll
+Pin scope headers while scrolling.
+Scroll past last line
+Allow scrolling below the file end.
+Bracket pair colorization
+Color matching brackets.
+Render whitespace
+Show whitespace characters.
+Show Luau editor help.
+Confirm before closing tabs
+Ask before closing tabs.
+Streamer mode
+Blur private script values.
+Panel depth
+Add soft panel depth.
+Logo texture
+Add a subtle logo pattern.
+Animation style
+Set motion style.
+Animation speed
+Adjust motion speed.
+Display language
+Choose the language Madium uses.
+System & Help
+Execute script
+Run the active script.
+Create a new tab.
+Open file
+Open a script file.
+Save file
+Save the active file.
+Save as
+Save with a new name.
+Close tab
+Close the active tab.
+Close all tabs
+Close every open tab.
+Next tab
+Move to the next tab.
+Previous tab
+Move to the previous tab.
+Open settings
+Open app settings.
+Undo the last editor change.
+Redo the last editor change.
+Cut the current selection.
+Copy the current selection.
+Paste from the clipboard.
+Find in file
+Search the active file.
+Replace in file
+Replace text in the active file.
+Toggle line comment
+Comment or uncomment the current line.
+Toggle block comment
+Comment or uncomment the current block.
+Select all
+Select all text in the editor.
+Expand selection
+Expand the current selection.
+Shrink selection
+Shrink the current selection.
+Copy line up
+Copy the current line upward.
+Copy line down
+Copy the current line downward.
+Move line up
+Move the current line upward.
+Move line down
+Move the current line downward.
+Duplicate selection
+Duplicate the current selection.
+Add cursor above
+Add a cursor above the current line.
+Add cursor below
+Add a cursor below the current line.
+Add cursors to line ends
+Place cursors at each selected line end.
+Add next occurrence
+Select the next matching occurrence.
+Add previous occurrence
+Select the previous matching occurrence.
+Select all occurrences
+Select every matching occurrence.
+Command palette
+Open the editor command palette.
+Toggle activity bar
+Show or hide the activity bar.
+Toggle explorer
+Show or hide the script explorer.
+Toggle console
+Show or hide the console.
+Toggle word wrap
+Enable or disable word wrap.
+Toggle minimap
+Show or hide the minimap.
+Open editor
+Switch to the editor page.
+Open script hub
+Switch to the script hub page.
+Open versions
+Switch to the versions page.
+Open welcome
+Open the welcome page.
+Start Roblox from Madium.
+Open clients
+Open the clients panel.
+Clear console output.
+Copy console output
+Copy all visible console output.
+Toggle console auto scroll
+Enable or disable console auto scroll.
+Open Discord
+Open the Madium Discord invite.
+Open YouTube
+Open the Madium YouTube channel.
+New Script
+Open File...
+Save As...
+Close Tab
+Close All Tabs
+Toggle Line Comment
+Toggle Block Comment
+Select All
+Expand Selection
+Shrink Selection
+Copy Line Up
+Copy Line Down
+Move Line Up
+Move Line Down
+Duplicate Selection
+Add Cursor Above
+Add Cursor Below
+Add Cursors to Line Ends
+Add Next Occurrence
+Add Previous Occurrence
+Select All Occurrences
+Command Palette...
+Word Wrap
+Next Tab
+Previous Tab
+Run Script
+Clear Console
+Copy Console Output
+Auto Scroll
+Keyboard Shortcuts
+Close Roblox
+Check existing files
+Download Madium files
+Install into Roblox
+Continue to install Madium into this version.
+Madium checks the usual places, or you can choose the version folder yourself.
+This takes a few seconds. Roblox stays closed until it's done.
+Roblox will be closed, then Madium's files are added to this version.
+Madium is installed. Launch Roblox to start using it.
+Core app behavior, startup, performance.
+How the injected client behaves in Roblox.
+Control how decompiled scripts are recovered and formatted.
+Text editor, font, and editing behavior.
+Theme, colors, and visual settings.
+Personal interface styles.
+Connect AI clients and control which Madium tools they can use.
+Keyboard shortcuts.
+The language Madium is shown in.
+Maintenance, defender, and help.
+Choose where your scripts and workspace live.
+Manage your time and support details.
+Your session expired. Sign in again.
+Your session was reset. Sign in again.
+This account no longer exists.
+You have no time left. Top up on the site.
+This account is banned.
+Your session was revoked.
+This account is locked to another device.
+Your session isn't valid.
+Couldn't reach Madium.
+Madium sent something unreadable.
+Madium sent an incomplete response.
+The session response failed its signature check.
+The session response didn't match this request.
+The response was too old — check your system clock.
+Auto Execute
+{n} day
+{n} days
+{n} hour
+{n} hours
+{n} minute
+{n} minutes
+Select...
+Madium couldn't find Roblox. Choose its version folder instead.
+The install still needs attention. Check the failed items above.
+The compatible build was downloaded, but couldn't be selected. Choose the version folder manually.
+1 check didn't pass. Fix it, then check again.
+{count} checks didn't pass. Fix them, then check again.
+{count} match for
+{count} matches for
+Sign in to your account
+1 client configured
+1 file copied
+A faint, tiled Madium watermark behind the app.
+A getgenv flag you can flip from another script.
+A sample of how decompiled code looks with your current formatting and options.
+Add the Madium folder to the Windows Defender exclusion list so its files aren't scanned or quarantined. Requires administrator approval.
+Already excluded
+Anthropic command-line agent
+Anthropic desktop app
+Application menu
+Approve the Windows prompt.
+Automatic relaunch failed
+Background tint
+Call a function after a number of seconds.
+Change settings
+Change track
+Checking the MCP installation…
+Choose an MCP client below and press Set up.
+Choose audio file
+Choose how Madium behaves while an MCP client is connected.
+Choose image
+Choose image / GIF
+Choose your MCP client
+Clear all
+Clients look healthy
+Close all clients
+Close home tab
+Close this client
+Collapse table
+Connect MCP clients to Madium. Download it once, then choose a client below and press Set up.
+Connect to an event
+Connection options
+Console log saved
+Content Creator
+Control the game
+Copy app and installation details for troubleshooting.
+Couldn't change the folder
+Couldn't exclude
+Couldn't export theme
+Couldn't import theme
+Couldn't randomize the HWID seed
+Couldn't save MCP settings
+Couldn't save the console log
+Count from one number to another.
+Create account
+Create an instance
+Custom CSS cleared
+Declare a local function.
+Delete theme
+Depth & texture
+Detected clients are ready
+Dismiss notification
+Download a script and run it.
+Download needed
+Duplicate theme
+Edit theme
+Editor background
+Editor syntax
+Enable Madium's optional network mode.
+Enable custom CSS
+Enter your password
+Enter your username
+Enter your username and password to continue.
+Every-frame loop
+Excluded from Defender
+Execute your primary script
+Execution history
+Expand table
+Export theme
+Extra network support
+Fetch a Roblox service into a local.
+Final newline
+Get a service
+Get the local player, their character and humanoid.
+GitHub Copilot agent mode
+Global Cursor MCP configuration
+Global Windsurf MCP configuration
+Global toggle
+Go through a list in order with ipairs.
+Go through every key and value with pairs.
+Go to line {line}
+Google Gemini command-line agent
+HWID seed randomized
+Health check found issues
+Hide password
+Hide timestamps
+Hover / selected
+Image opacity
+In game
+In-game UI
+Inject your own styles to restyle the whole app. Applied on top of the active theme.
+Install or repair
+Keep running while a condition holds, yielding each time.
+Keep the Madium interface visible inside Roblox.
+Keyboard shortcuts
+Launch Roblox first.
+Let MCP clients change supported Madium options.
+Let MCP clients read and save scripts in Madium's folders.
+Let MCP clients read recent Roblox output.
+Let MCP clients use the keyboard and mouse in Roblox.
+Let MCP clients view objects, scripts, and other game information.
+Let connected MCP clients run code in your selected game.
+Load a script from a URL
+Local function
+Local player and character
+Log out
+Loop over a list
+Loop over a table
+Loops while Madium is active.
+MCP download failed
+MCP removed from {name}
+Madium MCP installed
+Madium files
+Madium folder
+Madium folder changed
+Make a new instance, name it and parent it.
+New theme
+No Roblox clients running
+No Roblox windows to arrange
+No changelog for this release.
+No executed scripts yet.
+No final newline
+No matches
+No scripts yet
+No snippets match.
+No themes here yet.
+No width limit
+Numeric for loop
+Only when focused
+Open the script to jump to that line
+OpenAI Codex CLI and app
+OpenCode v2 global configuration
+Overlay setting failed
+Panels & inputs
+Pause the music when the window loses focus.
+Pick a theme or build your own.
+Pop up a Roblox notification in the corner.
+Prevent idle disconnects while connected.
+Read console
+Ready to launch
+Remove MCP
+Repeated {count} times
+Repeating loop
+Requesting Defender exclusion…
+Restart each app so it can connect to Madium.
+Restart failed
+Restart the app so it can connect to Madium.
+Restart the client to finish disconnecting it from Madium.
+Roblox is open
+Run a function whenever an event fires.
+Run after a delay
+Run code
+Run code every frame, with a connection you can disconnect.
+Run code with pcall and warn if it errors.
+Run in the background
+Run one branch or the other.
+Run only once
+Safe call
+Save log
+Scripts run on the selected clients.
+Scripts, Workspace, and AutoExecute live here. Existing files are copied; Madium keeps the old folder as a backup.
+Search snippets…
+Select a Roblox installation first
+Select a client and Madium handles its setup.
+Set up client
+Setup or repair needed
+Share output
+Show Roblox output in Madium and connected MCP clients.
+Show a background image behind the code editor only.
+Show a notification
+Show less
+Show more
+Show password
+Show timestamps
+Show “Using Madium” on your Discord profile.
+Sidebar & titlebar
+Sign in to Madium
+Sign-in is already in progress.
+Signing in…
+Smoothly animate properties with TweenService.
+Some clients need manual setup
+Some clients stayed open
+Start a function without waiting for it with task.spawn.
+Starting Madium
+Step {n} of {total}
+Stop a script running twice if it's executed again.
+Subtle border
+Subtle shadows and highlights so panels feel less flat.
+Support report
+Target component classes; theme colours need {selector} selectors.
+Test client
+The file isn't a valid Madium theme.
+Theme categories
+Theme exported
+Theme imported
+Theme name
+Themes you make or import show up here.
+Tip: type a snippet's name in the editor and pick it from autocomplete.
+Toggle timestamps
+Turn access on or off whenever you want.
+Tween a property
+Use a custom image or GIF as the app background.
+Use files
+View and rebind every shortcut in the {tab} tab.
+View game
+What MCP clients can do
+Window layout failed
+Windows Security
+You'll need your username and password to sign in again.
+{copied} copied · {skipped} kept in the new folder
+{count} clients configured
+{count} files copied
+{name} client
+{name} configured
+{name} removal failed
+{name} setup failed
+{name} was already disconnected
+{n} cols
+{n} spaces
+Reading your script
+Writing Luau
+Checking for errors
+Almost done
+Paste code
+Add a theme from a share code
+Paste a code someone shared with you.
+Add theme
+That isn't a valid theme code. Make sure you copied all of it.
+Copy share code
+Share code copied
+Anyone can add it with Paste code in Appearance.
+You already have this theme
+Theme added
+Animated background
+Soft glow
+Flowing marble
+Soft glows drifting slowly over your background colour.
+Scenes are Madium's built-in animations. Your colours are used for everything else.
+Start from
+Theme colours
+Colour {n}
+Remove colour
+Add colour
+Swirl size
+Its animated background needs a newer version of Madium, so you'll get the colours only.
+Theme added without its animation
+Update Madium to see this theme's animated background.
+Lava lamp
+Northern lights
+Blueprint grid
+Still backgrounds drawn in your theme's own colours.
+Pause animated backgrounds
+Stop animated theme backgrounds when you're not looking, so games get the GPU.
+When Madium isn't focused
+Only when minimized
+Your game
+Finding your game…
+Join a game in Roblox to see scripts made for it.
+Search {game} scripts…
+Top scripts for {game}
+The best picks from every source
+No {name} scripts for {game} yet
+Show scripts for every game
+Place {id}
+No {game} scripts match your search
+Console source
+All clients
+{count} errors
+No output from {name} yet
+Show only {name}
+Interface effects
+Spotlight cards, click sparks and gliding highlights. Off for the classic look.
+Unlock FPS
+Let Madium set Roblox's frame-rate cap, including above 240. Off leaves Roblox's own setting alone.
+Roblox's frame-rate cap while Unlock FPS is on. All the way right is unlimited.
+Pin Home tab
+Unpin Home tab
+Keep Home in place while tabs scroll.
+Auto-execute {name}
+Auto-execute on
+Auto-execute off
+Turn off auto-execute
+Turn on auto-execute
+Couldn't turn off {name}
+Couldn't turn on {name}
+There's already a script named {name} there. Rename one of them first.
+Couldn't save to Auto Execute
+{name} is already in Auto Execute.
+Jump to last tab
+Jump to first tab
+Couldn't make the window see-through
+No client selected
+Tick a client under Clients to run on it.
+No client is selected. Tick one under Clients.
+Replace file?
+Quit Madium?
+Start a Roblox client.
+Install a Roblox version first.
+Themes, editor and client options.
+App background
+Open Madium
+Quit Madium
+Close to tray
+Closing Madium keeps it running in the hidden icons area. Quit from its icon there.
+1 client attached
+{count} clients attached
+Continue with Discord
+Authenticating…
+The folder and everything in it are deleted from disk and can't be recovered from the Recycle Bin. Open tabs for its files close.
+Couldn't delete the folder
+New folder
+Empty folder
+Couldn't create a folder
+Hide {name}
+Show {name}
+Move up
+Move down
+Freed {size}
+Couldn't clean memory
+Memory in use
+{used} of {total}
+Reading memory usage…
+Trim Roblox
+Clean memory
+Usage limit
+No Roblox clients open
+Last clean freed {size} {when}, {reason}
+Not cleaned since Madium started
+Search recent scripts…
+Search all sources…
+Scripts you run from the hub show up here, so you can find them again after leaving.
+Keep RAM free during long farming sessions.
+Automatic cleaning
+Clean areas
+This deletes the folder {path} and everything in it.
+Other folders
+Working sets
+File cache
+Modified pages
+Low-priority standby
+Whole standby list
+Clean when usage is high
+Clean memory automatically whenever RAM usage goes over the limit below.
+How full your RAM can get before Madium cleans it.
+Over the limit
+What runs when usage goes over the limit.
+Trim Roblox only
+Clean every (minutes)
+Also clean on a schedule, however much RAM is in use. 0 turns it off.
+Trim Roblox every (minutes)
+Free memory from just the Roblox clients on a schedule, without touching other programs. 0 turns it off.
+What to clean
+The whole standby list frees the most, but games read their files from disk again afterwards.
+Problems copied
+All folders are hidden
+Show all folders
+Copy problems
+1 Roblox client using {size}
+{count} Roblox clients using {size}
+by hand
+over the usage limit
+on the timer
+on the Roblox trim timer
+No scripts run yet
+No recent scripts match
+{count} recent
+Rename…
+Copy path
+Show in folder
+Delete…
+New file
+Open folder
+Roblox clients
+Couldn't create a file
+Copy version hash
+Couldn't open the folder
+Search saved scripts…
+Rejoin after
+Auto Rejoin also restarts a client that has been out of a game or not responding for this long. 0 turns it off.
+Reduce animations
+Turn off every animation, transition, interface effect and animated background. Lighter on slower PCs.
+Hold to turn on
+Enable RakNet support. Hold the switch to turn it on.
+Drag to open the explorer
+Show all {count}
+Enable RakNet library
+Lets scripts send and receive packets with the raknet library. This is a dangerous feature and can lead to an **account termination**.
+Madium is not responsible for anything that results from enabling this and accepts no liability for its use. You take full responsibility for what you do with it and what follows from it.
+Hold to enable
+Expires {date}
+This is a beta build, and this account has beta access.
+This is a beta build, but this account doesn't have beta access. Beta files won't download.
+This is a beta build. Checking this account's beta access…
+This is a beta build. Couldn't check this account's beta access.
+Windows beta
+Couldn't copy
+Home screen
+Madium is attached
+Madium is attached · client {version}
+No client selected: Run does nothing.
+Open game page
+PID copied
+Place ID copied
+Right-click a client for more.
+Scripts run on {count} of {total}.
+Share of the whole CPU, like Task Manager
+{memory} in use
+{n}% CPU
+Couldn't delete the file
+Couldn't duplicate {name}
+Couldn't rename the file
+Couldn't run {name}
+Delete {name}?
+Deleted {name}
+Duplicated as {name}
+Path copied
+Ran {name}
+That name can't be used
+The file is deleted from disk and can't be recovered from the Recycle Bin. An open tab for it closes.
+{name} is empty.
+New file in {name}
+1 client needs attention
+1 client responding
+1 client stopped
+1 column
+1 instance launched
+1 row
+1 running process
+1 window
+1 window arranged
+Advanced private servers
+Arrange now
+Auto size
+Auto-relaunch closed instances
+Check health
+Choose an installation
+Client restart requested
+Client stopped
+Closes current Roblox processes before starting a new batch.
+Enter a Place ID before launching with a private server.
+Enter a valid numeric Place ID
+Health check complete
+Instance manager
+Joining place {id}
+Just now
+Launch delay
+Launch settings
+Launch settings, health, window layout, private servers, and process controls.
+Launched {count} of {total}
+Launches, exits, health checks, and layout changes will appear here.
+Launching 1 Roblox instance…
+Launching {count} Roblox instances…
+List refreshed
+Madium stays above Roblox windows
+No clients match this filter.
+Normal window stacking restored
+Not in game
+Numeric place ID
+One code or URL per line
+Opening the selected Roblox build
+Overlay disabled
+Overlay enabled
+Per row
+Place ID
+Private servers
+Recent activity
+Refresh list
+Relaunch delay
+Relaunch failed
+Relaunch scheduled
+Replace running instances
+Restart client
+Restarts clients launched from this page after an unexpected exit.
+Roblox started
+Roblox stopped
+Round-robin
+Search name, PID, or place…
+Select PID {pid}
+Select visible clients
+Selected clients stopped
+Server link codes or full private-server URLs
+Session-only values
+Set a place, launch delay, private server mode, and window layout above, then start a batch.
+Settings are saved automatically. Private server codes stay in memory only.
+Stop client
+Stop selected
+Tiles visible Roblox windows after a batch starts.
+Universe {id}
+Use desktop space
+Using {version}
+Window layout after launch
+Windows arranged
+max 12
+starts in {seconds}s
+the selected Roblox build
+waiting {seconds}s
+{count} clients need attention
+{count} clients responding
+{count} clients stopped
+{count} closed
+{count} columns
+{count} configured
+{count} events
+{count} failed
+{count} in game
+{count} instances launched
+{count} of {total} could not be stopped
+{count} rows
+{count} running processes
+{count} windows
+{count} windows arranged
+{running} running · {connected} connected · {memory} · {cpu}% CPU · {selected} selected
+{time} ago
+1 attached
+1 session
+AI apps
+AI client connected. Launch Roblox so it has a game to work with.
+Another app? Set it up by hand
+Can change things
+Clear filter
+Connected and ready.
+Couldn't refresh MCP status
+Filter AI apps…
+Lets AI apps like Claude, Cursor or Codex work with your Roblox game through Madium. Download it once, then set up the apps you use.
+Madium MCP
+None connected
+Not found
+Permission presets
+Server program:
+Set up
+Set up {count} found
+Settings file:
+Show settings file
+The MCP bridge isn't running. Restart Madium if this stays.
+The MCP settings file couldn't be read, so the defaults are shown. Changing any option below writes a fresh file.
+Waiting for an AI client. Set one up below, then start it.
+What AI apps can do
+{count} apps
+{count} attached
+{count} sessions
+Ln {line}, Col {column}
+No problems in this script
+No problems match this filter
+Couldn't open {name}
+Loading…
+Open a script by name
+Another Roblox client is open or more than one is starting. Multi-instance lets them run side by side.
+Auto Rejoin
+Auto Rejoin for {name}
+Copy user ID
+Couldn't open the profile
+Ended: {reason}
+Failed: {reason}
+In game · Place {id}
+Multi-instance didn't switch on
+Multi-instance isn't available
+Rejoining · attempt {n} of {max}
+Rejoining…
+Retry limit reached
+Running · home screen
+Sign in again
+Sign in as @{username}. The saved account is updated and keeps its alias, note and target.
+Sign in to {name} again
+Stop {count} running
+Turn on
+Turn on multi-instance?
+User ID
+Waiting for launch
+Waiting · attempt {n} of {max}
+Watching client
+{count} rejoins
+{what} copied
+Remove from saved
+Save script
+All scripts
+All scripts for {game}
+Copy script
+Couldn't copy the script
+Couldn't save the script
+Execute on {count} clients
+Key system
+No saved scripts match
+No saved scripts yet
+Press / to search
+Removed from saved
+Save to Scripts folder
+Saved to Scripts
+Script copied
+Star a script from any source to keep it here, even if you switch games or sources.
+The source marks this script as patched: it may no longer work in this game.
+This script asks for a key before it runs. Getting one usually means visiting the author's site.
+{count} saved
+1 setting changed from its default
+1 shortcut you changed goes back to its default.
+Also used by {names}
+Click to change
+Keybinds reset
+Press the new shortcut, or Esc to cancel
+Reset all keybinds?
+Reset keybinds
+Reset to default
+Reset {name} to default
+Some shortcuts share the same keys
+{count} settings changed from their defaults
+{count} shortcuts you changed go back to their defaults.
+Checking which Roblox version Madium supports…
+Couldn't check the supported version
+Download the Roblox version Madium is built for and set up into it.
+Install the supported version
+Madium supports Roblox {version}
+Madium's release info didn't load. Check your connection and try again.
+No Roblox installation detected yet. Click Find Roblox or choose a version folder.
+No Roblox yet? Download the version Madium is built for.
+Nothing to download. Continue to install Madium into it.
+Switch setup to it instead of the version found.
+The supported version is installed
+This is the version Madium supports
+This release names no downloadable build. Install that Roblox version from Versions.
+Use it
+Or type the prefix
+1 colour changed
+1 colour pair is hard to read
+Back to {value}
+Build from two colours
+Build theme
+Click a swatch or type a hex value. The app updates as you go.
+Dark theme
+Discard changes?
+Everything is easy to read
+Light theme
+Pick a background and an accent; the rest follows.
+Pick two valid colours first
+Reset {name}
+Revert all
+Search themes
+Text needs 4.5:1 to read comfortably; muted text, accents and comments need 3:1.
+The theme is removed from this computer. Exported copies are not affected.
+Your changes to this theme haven't been saved.
+{count} colour pairs are hard to read
+{count} colours changed
+A version looks like version- followed by 16 letters and digits.
+Already installed for {launcher}.
+Close Roblox?
+Compatible build not patched
+Download again
+Download again?
+Get it
+Madium supports
+No compatible build
+Roblox live
+This closes the Roblox client that is open, and anything running in it.
+This deletes {version} from {launcher}. You can download it again later.
+Uninstall this version?
+Version copied
+Your setup
+{m}m {s}s left
+{s}s left
+{version} is already installed for {launcher}. Downloading it again replaces the files.
+{version} is running right now. Uninstalling closes Roblox and deletes its files.
+1 connecting
+From run history
+None running
+Not installed
+Scripts you open or run show up here.
+Signed out
+{connected} of {count} connected
+{count} connecting
+Auto-executing {name}…
+Close games and remove
+Couldn't put Madium back into a game build
+Game clients are still running. Removing Madium's files closes the ones started from a patched build.
+Keep files this time
+Madium updated
+Remove Madium files?
+Close all
+Close all clients?
+This closes all {count} Roblox clients, and anything running in them.
+1 client
+1 line
+1 new line
+Console output copied
+Don't save
+Filter severity
+Line copied
+Ran on {ok} of {total} clients
+Save and close
+Tab Size: {n}
+Unsaved changes
+{count} clients
+{count} lines
+{count} new lines
+Accent on background
+Comments in the editor
+Muted text
+Secondary text
+Text on background
+Text on panels
+Copy PID
+Copy place ID
+Run only on this client
+Launch failed
+Also run code and save scripts. No keyboard, mouse or settings.
+Every permission, including input and settings.
+View the game and read the console. Nothing can be changed.
+Look only
+Copy username
+Open Roblox profile
+Cursor & Scrolling
+Editing & Tabs
+Font & Display
+Frame rate
+Privacy & Cleanup
+Startup & Layout
+Window & Privacy
+Add to group
+Delete group
+New group…
+Remove from group
+Save to folder
+Find a script in the explorer by name and open it.
+Quick open
+Choose which output types are redirected to the Madium console.
+When Madium closes, its files are moved into Madium's folder and the original game files put back. The next start moves them back, or installs a newer Madium if there is one. Closing Madium also closes games started from patched builds.
+Windows virtual key code selected in the internal UI.
+Internal UI toggle key
+Redirected output types
+Remove Madium files on close
+e.g. JetBrains Mono
+Script sent
+This is a beta build. Your account doesn't have Windows beta access.
+Couldn't change Auto Rejoin
+Couldn't load Auto Rejoin
+Clear Editor
+Anti-AFK
+Discord Rich Presence
+Codes are not written to saved settings. Round-robin assigns each launch the next code. Fixed code reuses the first.
+Fixed code
+Simple Home
+Show Home's quick actions as one-line buttons, without descriptions.

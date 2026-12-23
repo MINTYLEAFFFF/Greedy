@@ -1,0 +1,421 @@
+{
+ "get_access": {
+  "description": "Inspect shared MCP access, permissions and approved folders",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "title": "Empty",
+   "type": "object"
+  }
+ },
+ "get_status": {
+  "description": "Read Volt status and version",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "title": "Empty",
+   "type": "object"
+  }
+ },
+ "list_accounts": {
+  "description": "Page saved accounts with credentials redacted",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limit": {
+     "format": "uint",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "title": "Page",
+   "type": "object"
+  }
+ },
+ "get_account": {
+  "description": "Inspect one saved account",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "accountId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "accountId"
+   ],
+   "title": "AccountId",
+   "type": "object"
+  }
+ },
+ "list_instances": {
+  "description": "Page connected and ready Volt instances",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limit": {
+     "format": "uint",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "title": "Page",
+   "type": "object"
+  }
+ },
+ "get_instance": {
+  "description": "Inspect one instance",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "instanceId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "instanceId"
+   ],
+   "title": "InstanceId",
+   "type": "object"
+  }
+ },
+ "run_script": {
+  "description": "Send inline code or an approved .lua or .luau file to explicit targets. Delivery results include console cursors",
+  "inputSchema": {
+   "$defs": {
+    "DocumentSource": {
+     "oneOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "content": {
+         "type": "string"
+        },
+        "kind": {
+         "const": "inline",
+         "type": "string"
+        }
+       },
+       "required": [
+        "kind",
+        "content"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "file": {
+         "$ref": "#/$defs/FileReference"
+        },
+        "kind": {
+         "const": "file",
+         "type": "string"
+        }
+       },
+       "required": [
+        "kind",
+        "file"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "FileReference": {
+     "additionalProperties": false,
+     "properties": {
+      "folderId": {
+       "type": "string"
+      },
+      "relativePath": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "folderId",
+      "relativePath"
+     ],
+     "type": "object"
+    },
+    "Targets": {
+     "additionalProperties": false,
+     "properties": {
+      "accountIds": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "all": {
+       "default": false,
+       "type": "boolean"
+      },
+      "instanceIds": {
+       "default": [],
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     "type": "object"
+    }
+   },
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "instanceId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "script": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/DocumentSource"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "targets": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Targets"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "title": "Run",
+   "type": "object"
+  }
+ },
+ "read_console": {
+  "description": "Read redirected output by instance or account; use nextCursor for independent forward reads",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "accountId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "instanceId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limit": {
+     "format": "uint",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "waitMs": {
+     "format": "uint64",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "title": "Console",
+   "type": "object"
+  }
+ },
+ "list_console_sessions": {
+  "description": "Page retained consoles including disconnected instances",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limit": {
+     "format": "uint",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "title": "Page",
+   "type": "object"
+  }
+ },
+ "read_events": {
+  "description": "Read permitted state changes with an independent cursor and bounded wait",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "cursor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "limit": {
+     "format": "uint",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "waitMs": {
+     "format": "uint64",
+     "minimum": 0,
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "title": "Events",
+   "type": "object"
+  }
+ },
+ "get_files_status": {
+  "description": "Inspect installed Volt Files",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "title": "Empty",
+   "type": "object"
+  }
+ },
+ "install_files": {
+  "description": "Install Volt Files using a tracked operation",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "operationId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "requestId": {
+     "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+     "format": "uuid",
+     "type": "string"
+    }
+   },
+   "title": "Install",
+   "type": "object"
+  }
+ },
+ "get_roblox_status": {
+  "description": "Inspect Roblox installation and update support",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "title": "Empty",
+   "type": "object"
+  }
+ },
+ "launch_roblox": {
+  "description": "Launch the selected installation without an account",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "requestId": {
+     "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+     "format": "uuid",
+     "type": "string"
+    }
+   },
+   "title": "Empty",
+   "type": "object"
+  }
+ },
+ "get_operation": {
+  "description": "Read operation progress, partial results and durable package-update results",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "operationId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "operationId"
+   ],
+   "title": "OperationId",
+   "type": "object"
+  }
+ },
+ "get_game_info": {
+  "description": "Read game information from a connected instance.",
+  "inputSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "instanceId": {
+     "description": "ID of the connected instance to query, from list_instances.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "instanceId"
+   ],
+   "title": "Input",
+   "type": "object"
+  }
+ }
+}

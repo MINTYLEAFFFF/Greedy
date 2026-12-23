@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unfiltered</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="warning-banner" class="warning-banner">
+        <svg class="brand-mark" viewBox="0 0 100 100" width="40" height="40"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="currentColor"/></svg>
+        <span>Do NOT use this app in a regular browser tab â€“ it requires the compiled Unfiltered executable (unfilterd.exe) for full functionality.</span>
+        <button id="close-warning" class="close-warning">âœ•</button>
+    </div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <button id="home-btn" class="nav-btn">Welcome</button>
+            <button id="editor-btn" class="nav-btn">Editor</button>
+            <button id="hub-btn" class="nav-btn">Script Hub</button>
+            <button id="script-btn" class="nav-btn">Script Details</button>
+            <button id="versions-btn" class="nav-btn">Versions</button>
+            <button id="clients-btn" class="nav-btn">Clients</button>
+            <button id="settings-btn" class="nav-btn">Settings</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Home -->
+            <section id="home-section" class="section">
+                <h2>Welcome to Unfiltered</h2>
+                <p>Build scripts, inject DLLs, and automate Roblox without logins.</p>
+            </section>
+
+            <!-- Editor -->
+            <section id="editor-section" class="section" style="display:none;">
+                <h2>Editor</h2>
+                <textarea id="code" class="code-editor" placeholder="Write your script here..."></textarea>
+                <button id="run-script" class="btn">Run Script</button>
+            </section>
+
+            <!-- Script Hub -->
+            <section id="hub-section" class="section" style="display:none;">
+                <h2>Script Hub</h2>
+                <div id="script-cards" class="script-cards">
+                    <!-- Script cards will be injected here -->
+                </div>
+                <button id="refresh-hub" class="btn">Refresh Scripts</button>
+            </section>
+
+            <!-- Script Details -->
+            <section id="script-detail-section" class="section" style="display:none;">
+                <h2>Script Details</h2>
+                <div id="script-detail"></div>
+            </section>
+
+            <!-- Versions -->
+            <section id="versions-section" class="section" style="display:none;">
+                <h2>Versions</h2>
+                <p>Version list will appear here.</p>
+            </section>
+
+            <!-- Clients -->
+            <section id="clients-section" class="section" style="display:none;">
+                <h2>Clients</h2>
+                <div id="client-list" class="client-list">
+                    <!-- Client entries will be injected here -->
+                </div>
+                <button id="refresh-clients" class="btn">Refresh Clients</button>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings-section" class="section" style="display:none;">
+                <h2>Settings</h2>
+                <label><input type="checkbox" id="auto-execute" checked> Auto Execute</label>
+                <label><input type="checkbox" id="multi-instance" checked> Multi Instance</label>
+                <label><input type="checkbox" id="auto-attach"> Auto Attach</label>
+                <label><input type="checkbox" id="error-redirect" checked> Error Redirect</label>
+                <label><input type="checkbox" id="discord-rpc"> Discord RPC</label>
+            </section>
+        </main>
+
+        <!-- Actions / Console -->
+        <div class="actions-bar">
+            <input type="file" id="dll-input" accept=".dll" style="display:none">
+            <button id="inject-btn" class="btn">Inject DLL</button>
+            <span id="dll-name" class="dll-name">No DLL selected</span>
+        </div>
+        <div id="console-panel" class="console-panel">
+            <div class="console-header">Console</div>
+            <div id="console-log" class="console-log"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

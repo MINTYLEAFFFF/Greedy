@@ -1,0 +1,32 @@
+model_list:
+  - model_name: free-auto
+    litellm_params:
+      model: openai/free-ai
+      api_base: https://api.apillmfree.com/v1
+      api_key: none
+
+  - model_name: free-auto
+    litellm_params:
+      model: openai/openai-fast
+      api_base: https://text.pollinations.ai/openai
+      api_key: none
+
+  # Add more from unified-free-llm-api.json (OpenRouter :free, Groq, Gemini, Cloudflare, NVIDIA NIM, etc.)
+  # - model_name: free-auto
+  #   litellm_params:
+  #     model: openrouter/some-model:free
+  #     api_key: "os.environ/OPENROUTER_API_KEY"
+
+  # Truly unlimited local fallback (Ollama) ? recommended
+  # - model_name: free-auto
+  #   litellm_params:
+  #     model: ollama/llama3.2
+  #     api_base: http://localhost:11434
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 60
+
+litellm_settings:
+  drop_params: true

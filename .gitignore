@@ -1,0 +1,23 @@
+# local / build
+node_modules/
+dist/
+target/
+.vs/
+*.log
+*.tmp
+
+# do not commit third-party binaries or dumps
+*.exe
+*.dll
+*.zst
+*.bin
+*.7z
+*.zip
+
+# local analysis artifacts
+/tmp/
+ui-captures/
+.env
+
+# vendored sub-repo (manage separately)
+vendor/luau/

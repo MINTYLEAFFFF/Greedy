@@ -1,0 +1,107 @@
+== New file @16082
+ry){c(be,[{label:e(M)?"Collapse":"Expand",icon:"folder-open",action:()=>B(!e(M))},{label:"New file",icon:"file-plus",action:()=>void K(!1)},{label:"New folder",icon:"folder-plus",action:()=>void K(!0)},{separator:!0},{label:"Rename…",icon
+
+== Open file @377695
+Mr,2),Zr=o(or),Wr=o(Zr);S(Wr,{name:"folder-open"}),s(Zr);var ja=t(Zr,2);{let F=m(()=>v()("Open file…")),V=m(()=>v()("Open a script file."));B(ja,()=>e(F),()=>e(V))}s(or);var at=t(or,2),St=o(at),Ze=o(St);S(Ze,{name:"apps"}),s(St);var re=t(S
+
+== Open folder @26601
+,action:()=>void h()},{label:"New folder",icon:"folder-plus",action:()=>void D()},{label:"Open folder",icon:"folder-open",action:()=>void fe()},{label:"Refresh",icon:"refresh",action:()=>c(U,e(U)+1)},{separator:!0},{label:"Move up",icon:"arr
+
+== Save @104693
+"Back"),()=>n()("Theme name"),()=>n()("Dark"),()=>n()("Light"),()=>n()("Cancel"),()=>n()("Save"),()=>n()("Build from two colours"),()=>n()("Pick a background and an accent; the rest follows."),()=>e(Dr)===0?n()("Everything is easy to 
+
+== Execute @9121
+:"Workspace",label:"Workspace",icon:"folder",setting:"explorer.show_workspace"},{dir:"AutoExecute",label:"Auto Execute",icon:"play",setting:"explorer.show_autoexec"}],nd="explorer.section_order";function Wu(){const a=Oo.map(r=>r.dir);try
+
+== Attach @203689
+ label(){return e(Kt)},children:(jr,T)=>{var ne=Sf(),Xt=f(ne,!0);u(fr=>l(Xt,fr),[()=>d()("Attached")]),i(jr,ne)},$$slots:{default:!0}})}};b(or,zt=>{e(Oe).attached&&zt(Zr)})}s(Dr);var Wr=t(Dr,2),ja=o(Wr),at=t(ja,2),St=f(at,!0),Ze=t(at,2)
+
+== Clear console @510083
+g")]),g("click",_a,ie),i(Wa,_a)},$$slots:{default:!0}})}var Bn=t($n,2);{let nn=m(()=>v()("Clear console"));La(Bn,{get label(){return e(nn)},children:(Wa,pn)=>{var _a=Dc(),Sn=o(_a);S(Sn,{name:"trash",size:12}),s(_a),u(zn=>w(_a,"aria-label",zn),
+
+== Welcome @464639
+rtcut:oa(a,"keybind.toggle_minimap"),action:r.toggleMinimap}]},{label:"Go",items:[{label:"Welcome",shortcut:oa(a,"keybind.open_welcome"),action:r.openWelcome},{label:"Editor",shortcut:oa(a,"keybind.open_editor"),action:r.openEditor},{lab
+
+== Recent @242971
+)}s(ie);var mt=t(ie,2),vt=f(mt,!0);s(ue);var Pt=t(ue,4);ur(Pt,20,()=>[{id:"recent",label:"Recently used"},{id:"name",label:"Name"},{id:"created",label:"Newest"}],kt=>kt.id,(kt,Yt)=>{const ht=m(()=>e(fe)===Yt.id);var A=Zf(),P=f(A,!0);u(h
+
+== Scripts @8958
+_),u(()=>le(_,1,`inline-flex items-center gap-1 ${x()??""}`)),i(a,_),Pa()}const Oo=[{dir:"Scripts",label:"Scripts",icon:"lua",setting:"explorer.show_scripts"},{dir:"Workspace",label:"Workspace",icon:"folder",setting:"explorer.show_worksp
+
+== Workspace @9033
+onst Oo=[{dir:"Scripts",label:"Scripts",icon:"lua",setting:"explorer.show_scripts"},{dir:"Workspace",label:"Workspace",icon:"folder",setting:"explorer.show_workspace"},{dir:"AutoExecute",label:"Auto Execute",icon:"play",setting:"explorer.s
+
+== Explorer @427039
+ize:14})}var Re=t(ke,2),Ee=f(Re,!0);yn(2),s(X);var be=t(X,2),Ae=o(be);{let yt=m(()=>r.showExplorer?"check":"layout-sidebar");S(Ae,{get name(){return e(yt)},size:14})}var ft=t(Ae,2),G=f(ft,!0);yn(2),s(be);var Te=t(be,2),Ye=o(Te);{let yt=m(
+
+== Console @176432
+on_top","window.close_to_tray","window.capture_privacy","discord.rich_presence"]},{title:"Console",keys:["console.auto_open","console.max_lines"]},{title:"Performance",keys:["performance.hardware_accel","performance.pause_backdrop"]},{ti
+
+== Output @120443
+"Every permission, including input and settings.",keys:$.map(j=>j.key)}],z=[{key:"RedirectOutput",label:"Share output",description:"Show Roblox output in Madium and connected MCP clients."},{key:"InternalUIEnabled",label:"In-game UI",de
+
+== Roblox clients @129278
+)=>n()("Bridge"),()=>e(I).listening?n()("Running"):n()("Off"),()=>n()("AI apps"),()=>n()("Roblox clients"),()=>e(I).gameClients===1?n()("1 attached"):n()("{count} attached",{count:e(I).gameClients})]),i(Nt,ct)};b(St,Nt=>{e(k).available&&e(I)&&N
+
+== Clients @126345
+:"muted",text:n()("Waiting for an AI client. Set one up below, then start it.")}:e(I).gameClients===0?{tone:"info",text:n()("AI client connected. Launch Roblox so it has a game to work with.")}:{tone:"success",text:n()("Connected and rea
+
+== Versions @238467
+:ue.path)??null),R||$t.warning(je("Choose a Roblox installation first"),{message:je("Open Versions to select or install Roblox.")}),R}async function zt(R,Q){const ue=xr(R);if(ue){await Oa.kill(ue.pid);return}if(wr(R.id))return;if(R.creden
+
+== Script Hub @377873
+(or,2),St=o(at),Ze=o(St);S(Ze,{name:"apps"}),s(St);var re=t(St,2);{let F=m(()=>e(xe)?v()("Script Hub"):v()("Browse the Script Hub")),V=m(()=>v()("Browse community scripts."));B(re,()=>e(F),()=>e(V))}s(at);var Tt=t(at,2),sr=t(o(Tt),2);{let F
+
+== Settings @122984
+unction Ee(j,oe,ye){if(!e(k)||e(K))return;const Oe=e(k);c(k,{...e(k),permissions:j,runtimeSettings:oe},!0),c(K,ye,!0);try{c(k,await Va("save_mcp_config",{permissions:j,runtimeSettings:oe}),!0)}catch(At){c(k,Oe,!0),$t.error(je("Couldn't sa
+
+== Home @34918
+key==="ArrowDown"?1:-1;(q=Te[(Ye+Ce+Te.length)%Te.length])==null||q.focus()}else G.key==="Home"||G.key==="End"?(G.preventDefault(),(me=Te[G.key==="Home"?0:Te.length-1])==null||me.focus()):(G.key==="Escape"||G.key==="Tab")&&(G.preventD
+
+== Editor @57102
+,I,()=>fs.choose()),i(Y,k)};b(y,Y=>{x().enabled?Y(M):Y(B,-1)})}s($),u(Y=>l(z,Y),[()=>n()("Editor background")]),i(a,$),Pa(),_()}Ya(["click"]);var Uv=p('<p class="text-[11px] font-medium uppercase tracking-wide text-text-muted mb-2.5"> <
+
+== No client @202554
+(),ce=o(He),ve=o(ce),Se=o(ve);{var st=ye=>{var Oe=da();u(At=>l(Oe,At),[()=>e(se)===0?d()("No client selected: Run does nothing."):d()("Scripts run on {count} of {total}.",{count:e(se),total:n().length})]),i(ye,Oe)},Z=ye=>{var Oe=da();u(At=
+
+== Connected @4424
+ip-in-r{from{transform:translateX(-3px)}} `;let co=0,Nn=null;function Tu(){Nn!=null&&Nn.isConnected||typeof document>"u"||(Nn=document.head.querySelector(`style[data-fx="${yl}"]`),!Nn&&(Nn=document.createElement("style"),Nn.dataset.fx=yl,N
+
+== Idle @239959
+abel:"All",count:n().length},{id:"running",label:"Running",count:e(oe)},{id:"idle",label:"Idle",count:Math.max(0,n().length-e(oe))},{id:"attention",label:"Attention",count:e(ye)}],R=>R.id,(R,Q)=>{const ue=m(()=>e(D)===e(Q).id);var ie=
+
+== Running @129229
+xt-muted/45"}`),l(ba,` ${Xe??""}: `),l(_e,qt)},[()=>n()("Bridge"),()=>e(I).listening?n()("Running"):n()("Off"),()=>n()("AI apps"),()=>n()("Roblox clients"),()=>e(I).gameClients===1?n()("1 attached"):n()("{count} attached",{count:e(I).gam
+
+== Launch Roblox @126401
+below, then start it.")}:e(I).gameClients===0?{tone:"info",text:n()("AI client connected. Launch Roblox so it has a game to work with.")}:{tone:"success",text:n()("Connected and ready.")}:{tone:"warning",text:n()("The MCP bridge isn't running.
+
+== Search @92389
+xt-text-primary"}`),l(dt,` ${ue??""}`),l(hr,` ${ie??""}`),w(V,"aria-label",we)},[()=>n()("Search themes"),()=>n()("Search themes"),()=>n()("Import"),()=>n()("Paste code"),()=>n()("New theme"),()=>n()("Theme categories")]),un(tr,()=>e(Ee
+
+== Tabs @140316
+n(16,Math.max(1,y("Formatting.IndentSize",4))),be=z("Formatting.Indentation","Spaces")==="Tabs"?" ":" ".repeat(Ee),Ae=z("Formatting.Newlines","Lf")==="CrLf"?`\r `:` `,ft=v("Formatting.TerminateStatements"),G=ut=>`${ut}${ft?";":""}`,Te
+
+== Close tab @409432
+city-80 group-hover:hover:opacity-100"} cursor-pointer`),w(Fe,"aria-label",Ie)},[()=>d()("Close tab")]),g("pointerdown",Xe,Ie=>at(Ie,te())),g("click",Xe,()=>{if(Zr){Zr=!1;return}r.onswitch(te())}),g("dblclick",Xe,Ie=>{e(be)!==te().id&&!Ie.
+
+== Rename @16217
+!1)},{label:"New folder",icon:"folder-plus",action:()=>void K(!0)},{separator:!0},{label:"Rename…",icon:"pencil",shortcut:"F2",action:()=>Ae()},{label:"Copy path",icon:"link",action:()=>void me()},{label:"Show in folder",icon:"dock",act
+
+== Delete @13925
+nction Ye(){var oe;const Z=r.entry.name??"",ee=r.entry.isDirectory;if(await Qn({title:je("Delete {name}?",{name:Z}),message:ee?je("The folder and everything in it are deleted from disk and can't be recovered from the Recycle Bin. Open t
+
+== Copy path @16279
+!0)},{separator:!0},{label:"Rename…",icon:"pencil",shortcut:"F2",action:()=>Ae()},{label:"Copy path",icon:"link",action:()=>void me()},{label:"Show in folder",icon:"dock",action:()=>Ce()},{separator:!0},{label:"Delete…",icon:"trash",danger
+
+== sidebar @176769
+store_tabs","window.show_menubar","window.show_navbar","window.show_statusbar","workbench.sidebar_position","workbench.sidebar_width","workbench.panel_alignment"]}],client:[{title:"Runtime",keys:["general.raknet","client.redirect_output"
+
+== Toggle @461595
+"Replace",shortcut:oa(a,"keybind.replace"),action:r.replace}),{separator:!0},tn(a,{label:"Toggle Line Comment",shortcut:oa(a,"keybind.toggle_line_comment"),action:()=>r.editorAction("editor.action.commentLine")}),tn(a,{label:"Toggle Blo
+
+== Maximize @487000
+("|")}::${e(de)??""}`);Da(()=>{e(Rr),d()==="editor"&&Wt()});async function qr(){await I.isMaximized()?await I.unmaximize():await I.maximize()}function zt(C){const Me=C.target;Me instanceof HTMLElement&&(Me.closest("button, input, textarea
+
+== Close @199727
+{Math.round(Ge)} MB`:`${(Ge/1024).toFixed(1)} GB`}async function de(){await Qn({title:je("Close all clients?"),message:je("This closes all {count} Roblox clients, and anything running in them.",{count:n().length}),confirm:je("Close all

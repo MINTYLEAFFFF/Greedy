@@ -1,0 +1,3838 @@
+{
+  "endpoint": "http://127.0.0.1:8765/mcp",
+  "session": "75e819c0-8831-4bba-bc47-997fdb0badb7",
+  "serverInfo": {
+    "name": "volt",
+    "version": "1.0.8"
+  },
+  "instructions": "Help the developer debug their own Roblox game. Volt replaces Roblox Studio as the debugging environment in this workflow. Roblox Studio tools are unavailable.\r\n\r\nStart with the tools and permissions available through Volt MCP.\r\n\r\nBefore planning a Roblox system or writing or editing Luau code, always call `get_best_practices` and follow the relevant project guidance. Call it with no arguments to list available areas, then pass `area` to read a specific area or `query` to search by keyword. If no guidance matches, consult the relevant Volt or Roblox documentation. Consult Volt documentation (`volt-docs-search`) for debugging workflows, runtime capabilities, and Volt's Luau APIs. For Roblox engine APIs, services, and platform behavior, use Roblox documentation (`rbx-docs-search`).\r\n\r\nAdapt Studio-specific steps to Volt when possible. If Volt has no equivalent, explain the limitation.\r\n\r\nFind relevant skills with `skills/list` or `list_skills` and read their instructions with `resources/read` or `read_skill` as needed.",
+  "tools": [
+    {
+      "name": "list_skills",
+      "description": "Discover enabled skills by name and description. Use read_skill for relevant instructions.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "skills": {
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "uri": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_skill",
+      "description": "Read the Markdown instructions for an enabled skill by its exact name from list_skills.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "SkillName",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_best_practices",
+      "description": "List project-defined areas with no arguments. Pass area (for example ui) for the full guidance, or query to search by word across areas. Combine both to search one area. Matches are case-insensitive and ranked by matching word count.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "BestPractices",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "areas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "entries": {
+            "items": {
+              "properties": {
+                "area": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "area",
+                "content"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "http_get",
+      "description": "Read a public documentation URL allowed by an enabled skill. Start with https://volt.rs/docs/llms.txt or https://create.roblox.com/docs/llms.txt. Use a full HTTPS URL for an index or Markdown page. Optional query searches lines in indexes or sections in Markdown locally. Use contextLines (0–50) for nearby lines, returnFull for the whole page on a match, and nextCursor as cursor with the same arguments to continue. Cite source.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "contextLines": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "returnFull": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "HttpGet",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_access",
+      "description": "Inspect shared MCP access, permissions and approved folders",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "access": {
+            "type": "object"
+          },
+          "capabilities": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_status",
+      "description": "Read Volt status and version",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "auth": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "instanceCount": {
+            "type": "integer"
+          },
+          "service": {
+            "type": "object"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "whoami",
+      "description": "Verify the current Volt login",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          },
+          "user": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "login",
+      "description": "Log in to the shared Volt session",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Credentials",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "logout",
+      "description": "Log out of the shared Volt session",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_accounts",
+      "description": "Page saved accounts with credentials redacted",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Page",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "accounts": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_account",
+      "description": "Inspect one saved account",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountId"
+        ],
+        "title": "AccountId",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "account": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "import_accounts",
+      "description": "Import Roblox account cookies from an inline document or approved file",
+      "inputSchema": {
+        "$defs": {
+          "DocumentSource": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "inline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "content"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "$ref": "#/$defs/FileReference"
+                  },
+                  "kind": {
+                    "const": "file",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "file"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/DocumentSource"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "Import",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_accounts",
+      "description": "Check cookies for an explicit account selection",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountIds": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "all": {
+            "default": false,
+            "type": "boolean"
+          },
+          "instanceIds": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Targets",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "edit_account",
+      "description": "Patch account label, notes, group, autoRelaunch or private-server assignment",
+      "inputSchema": {
+        "$defs": {
+          "AccountChanges": {
+            "additionalProperties": false,
+            "properties": {
+              "alias": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assignedPrivateServerId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "autoRelaunch": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "group": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "updates": {
+            "$ref": "#/$defs/AccountChanges"
+          }
+        },
+        "required": [
+          "accountId",
+          "updates"
+        ],
+        "title": "EditAccount",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "account": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "remove_accounts",
+      "description": "Remove an explicit account selection",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountIds": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "all": {
+            "default": false,
+            "type": "boolean"
+          },
+          "instanceIds": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Targets",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_account_configuration",
+      "description": "Read launch configuration and its version; secrets require additional permission",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "includeSecrets": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "ConfigurationRead",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "configuration": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {},
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "set_account_configuration",
+      "description": "Patch one dotted launch-configuration key",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": true
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "title": "ConfigurationSet",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "configuration": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {},
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "import_account_configuration",
+      "description": "Replace launch configuration using a matching version",
+      "inputSchema": {
+        "$defs": {
+          "DocumentSource": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "inline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "content"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "$ref": "#/$defs/FileReference"
+                  },
+                  "kind": {
+                    "const": "file",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "file"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          },
+          "Version": {
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "runId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "runId",
+              "revision"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "expectedVersion": {
+            "$ref": "#/$defs/Version"
+          },
+          "source": {
+            "$ref": "#/$defs/DocumentSource"
+          }
+        },
+        "required": [
+          "source",
+          "expectedVersion"
+        ],
+        "title": "Replace",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "configuration": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {},
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "export_account_configuration",
+      "description": "Return launch configuration or save it in an approved folder",
+      "inputSchema": {
+        "$defs": {
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FileReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "includeSecrets": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "Export",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "document": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "file": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_instances",
+      "description": "Page connected and ready Volt instances",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Page",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "instances": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_instance",
+      "description": "Inspect one instance",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "instanceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instanceId"
+        ],
+        "title": "InstanceId",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "instance": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "launch_accounts",
+      "description": "Launch explicit accounts with optional place and private-server overrides",
+      "inputSchema": {
+        "$defs": {
+          "Targets": {
+            "additionalProperties": false,
+            "properties": {
+              "accountIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "all": {
+                "default": false,
+                "type": "boolean"
+              },
+              "instanceIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "placeId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "privateServerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "targets": {
+            "$ref": "#/$defs/Targets"
+          },
+          "timeoutMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "wait": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "targets"
+        ],
+        "title": "Launch",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "relaunch_account",
+      "description": "Relaunch one saved account",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountId": {
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "wait": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "accountId"
+        ],
+        "title": "Relaunch",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "wait_for_instance",
+      "description": "Wait for one account or instance to connect",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instanceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "timeoutMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Wait",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "stop_instances",
+      "description": "Stop an explicit account or instance selection",
+      "inputSchema": {
+        "$defs": {
+          "Targets": {
+            "additionalProperties": false,
+            "properties": {
+              "accountIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "all": {
+                "default": false,
+                "type": "boolean"
+              },
+              "instanceIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "targets": {
+            "$ref": "#/$defs/Targets"
+          },
+          "timeoutMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "wait": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "targets"
+        ],
+        "title": "Stop",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "run_script",
+      "description": "Send inline code or an approved .lua or .luau file to explicit targets. Delivery results include console cursors",
+      "inputSchema": {
+        "$defs": {
+          "DocumentSource": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "inline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "content"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "$ref": "#/$defs/FileReference"
+                  },
+                  "kind": {
+                    "const": "file",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "file"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          },
+          "Targets": {
+            "additionalProperties": false,
+            "properties": {
+              "accountIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "all": {
+                "default": false,
+                "type": "boolean"
+              },
+              "instanceIds": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "instanceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "script": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DocumentSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Targets"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "Run",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "consoleCursor": {
+            "type": "string"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "results": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_console",
+      "description": "Read redirected output by instance or account; use nextCursor for independent forward reads",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accountId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instanceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "waitMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Console",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "connected": {
+            "type": "boolean"
+          },
+          "entries": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "gap": {
+            "type": "boolean"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "instanceId": {
+            "type": "string"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_console_sessions",
+      "description": "Page retained consoles including disconnected instances",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Page",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sessions": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "read_events",
+      "description": "Read permitted state changes with an independent cursor and bounded wait",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "waitMs": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Events",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "events": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "gap": {
+            "type": "boolean"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_settings",
+      "description": "List settings, descriptions and the current configuration version",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_setting",
+      "description": "Read a dotted setting key",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "SettingRead",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {},
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "set_setting",
+      "description": "Patch one setting key without replacing unrelated settings",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": true
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "title": "SettingSet",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "import_settings",
+      "description": "Import settings using a matching version",
+      "inputSchema": {
+        "$defs": {
+          "DocumentSource": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "content": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "inline",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "content"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "$ref": "#/$defs/FileReference"
+                  },
+                  "kind": {
+                    "const": "file",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "file"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          },
+          "Version": {
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "runId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "runId",
+              "revision"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "expectedVersion": {
+            "$ref": "#/$defs/Version"
+          },
+          "source": {
+            "$ref": "#/$defs/DocumentSource"
+          }
+        },
+        "required": [
+          "source",
+          "expectedVersion"
+        ],
+        "title": "Replace",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "export_settings",
+      "description": "Return settings or export them in an approved folder",
+      "inputSchema": {
+        "$defs": {
+          "FileReference": {
+            "additionalProperties": false,
+            "properties": {
+              "folderId": {
+                "type": "string"
+              },
+              "relativePath": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "folderId",
+              "relativePath"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "destination": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FileReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "includeSecrets": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "Export",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "document": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "file": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "reset_settings",
+      "description": "Reset shared settings using a matching version",
+      "inputSchema": {
+        "$defs": {
+          "Version": {
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "runId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "runId",
+              "revision"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "expectedVersion": {
+            "$ref": "#/$defs/Version"
+          }
+        },
+        "required": [
+          "expectedVersion"
+        ],
+        "title": "Reset",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "version": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_files_status",
+      "description": "Inspect installed Volt Files",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "installation": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "install_files",
+      "description": "Install Volt Files using a tracked operation",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Install",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "uninstall_files",
+      "description": "Restore Roblox original files using a tracked operation",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Install",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "restore_files",
+      "description": "Restore Volt Files from cache",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Install",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_roblox_status",
+      "description": "Inspect Roblox installation and update support",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "checkError": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "roblox": {
+            "type": "object"
+          },
+          "update": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "install_roblox",
+      "description": "Install supported Roblox using a tracked operation",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Install",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "select_roblox_installation",
+      "description": "Select an existing absolute Roblox installation path",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "Path",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "launch_roblox",
+      "description": "Launch the selected installation without an account",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "check_app_update",
+      "description": "Check for a Volt desktop and CLI update",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "currentVersion": {
+            "type": "string"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updateAvailable": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_app",
+      "description": "Update the Volt application through its detached helper",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Update",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_files",
+      "description": "Check or update Volt Files",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Update",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_roblox",
+      "description": "Check or update supported Roblox",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Update",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_all",
+      "description": "Check or update Roblox, Volt Files and Volt in dependency order",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "title": "Update",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_operation",
+      "description": "Read operation progress, partial results and durable package-update results",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operationId"
+        ],
+        "title": "OperationId",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "cancel_operation",
+      "description": "Safely cancel a tracked operation",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operationId"
+        ],
+        "title": "OperationId",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "rollback_update",
+      "description": "Retry rollback through the saved package helper",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "operationId": {
+            "type": "string"
+          },
+          "requestId": {
+            "description": "Optional caller-generated operation UUID. After a lost reply, poll get_operation. Volt rejects duplicate IDs only while it retains the record. Records can expire when history fills up or Volt restarts. Verify the outcome before retrying.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operationId"
+        ],
+        "title": "OperationId",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "operation": {
+            "properties": {
+              "error": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "phase": {
+                "type": "string"
+              },
+              "progress": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {}
+            },
+            "required": [
+              "id",
+              "phase"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_service_status",
+      "description": "Inspect the running Volt service",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "auth": {
+            "type": "object"
+          },
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "instanceCount": {
+            "type": "integer"
+          },
+          "service": {
+            "type": "object"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "start_service",
+      "description": "Keep the running service available, optionally in background mode",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "Background",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "service": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "set_background_mode",
+      "description": "Change shared service background mode",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "Background",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "service": {
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "stop_service",
+      "description": "Acknowledge service shutdown before closing the MCP endpoint",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "title": "Empty",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_game_info",
+      "description": "Read game information from a connected instance.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "instanceId": {
+            "description": "ID of the connected instance to query, from list_instances.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instanceId"
+        ],
+        "title": "Input",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "take_screenshot",
+      "description": "Takes a screenshot of the connected instance.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "instanceId": {
+            "description": "ID of the connected instance to query, from list_instances.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instanceId"
+        ],
+        "title": "Input",
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "result": {}
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

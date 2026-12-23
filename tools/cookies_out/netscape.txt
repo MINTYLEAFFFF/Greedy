@@ -1,0 +1,2 @@
+# Netscape HTTP Cookie File
+.roblox.com	TRUE	/	TRUE	1800000000	.ROBLOSECURITY	
