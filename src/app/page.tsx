@@ -235,10 +235,7 @@ export default function Home() {
               className="group flex shrink-0 items-center gap-2.5"
               style={{ color: ZEN2_COLORS.text }}
             >
-              <div
-                className="flex h-8 w-8 items-center justify-center"
-                style={{ boxShadow: '0 0 10px rgba(168,85,247,0.7)' }}
-              >
+              <div className="flex h-8 w-8 items-center justify-center">
                 <Logo />
               </div>
               <span
