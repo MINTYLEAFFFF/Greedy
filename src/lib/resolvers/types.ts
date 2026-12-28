@@ -28,7 +28,6 @@ export interface ResolverResult {
 
 export interface ResolveContext {
   forceRefresh: boolean
-  bypass: boolean
   signal: AbortSignal
 }
 
