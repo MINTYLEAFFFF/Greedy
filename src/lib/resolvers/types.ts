@@ -9,6 +9,31 @@ export interface Hop {
   durationMs: number
 }
 
+export interface Provider {
+  id: string
+  label: string
+  category: ResolverCategory
+}
+
+export interface Safety {
+  verdict: string
+  signals: string[]
+}
+
+export interface ResolveResponse {
+  requestId: string
+  status: string
+  inputUrl: string
+  finalUrl: string | null
+  hops: number
+  chain: Hop[]
+  provider: Provider
+  safety: Safety
+  cached: boolean
+  ttlSeconds: number
+  latencyMs: number
+}
+
 export interface ResolverResult {
   finalUrl: string | null
   hops: number
@@ -28,7 +53,6 @@ export interface ResolverResult {
 
 export interface ResolveContext {
   forceRefresh: boolean
-  bypass: boolean
   signal: AbortSignal
 }
 

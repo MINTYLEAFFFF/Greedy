@@ -91,7 +91,6 @@ export default function Home() {
   const [batchResults, setBatchResults] = useState<ResolveResponse[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [copyTooltip, setCopyTooltip] = useState<string | null>(null)
-  const [bypass, setBypass] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   // Auto-focus input on mount
@@ -108,7 +107,7 @@ export default function Home() {
       const res = await fetch('/api/v1/resolve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url, forceRefresh: false, bypass }),
+        body: JSON.stringify({ url, forceRefresh: false }),
       })
 
       if (!res.ok) {
@@ -150,7 +149,7 @@ export default function Home() {
       const res = await fetch('/api/v1/batch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ urls, forceRefresh: false, bypass }),
+        body: JSON.stringify({ urls, forceRefresh: false }),
       })
 
       if (!res.ok) {
@@ -504,23 +503,6 @@ export default function Home() {
                       )}
                     </button>
                   </div>
-                  <label
-                    className="flex items-center gap-2 text-xs text-zen2-text-muted cursor-pointer select-none ml-3"
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={bypass}
-                      onChange={(e) => setBypass(e.target.checked)}
-                      className="w-4 h-4 rounded border-zen2-border bg-zen2-surface-1 text-zen2-accent focus:ring-0 cursor-pointer"
-                      style={{
-                        accentColor: ZEN2_COLORS.accent,
-                        border: `1px solid ${ZEN2_COLORS.border}`,
-                        backgroundColor: ZEN2_COLORS.surface1,
-                      }}
-                    />
-                    Bypass key systems
-                  </label>
                 </div>
                 {mode === 'batch' && (
                   <button

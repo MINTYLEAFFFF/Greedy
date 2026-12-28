@@ -10,16 +10,17 @@ import { mapUrlToService, resolveViaZapi } from '../bypass/zapi'
 /**
  * Bypass resolver plugin.
  *
- * When `ctx.bypass` is true and the URL matches a known shortener/ad-gate
- * domain, this plugin calls Zapi's browser-based bypass API to retrieve the
- * real destination URL without requiring the user to click through ads,
- * timers, or key systems.
+ * Auto-detects when a URL is from a known shortener/ad-gate domain
+ * (Linkvertise, Work.ink, LootLabs, Lockr, etc.) and attempts to bypass
+ * it using Zapi's browser-based bypass APIs.
  *
- * If Zapi is not configured (no ZAPI_API_KEY) or the URL doesn't match a
- * known service, this plugin returns needsManualStep so the caller can
- * present the raw chain to the user.
+ * Chains multiple Zapi bypass services in sequence until one returns a
+ * different final URL. Falls back to needsManualStep if all fail.
+ *
+ * Required env var: ZAPI_API_KEY (600 free calls/month on Zapi)
  */
 
+// Known shortener/ad-gate/key-system hostnames that trigger bypass
 const BYPASSABLE_HOSTS = [
   /linkvertise\.com$/,
   /linkvertise\.net$/,
@@ -29,11 +30,36 @@ const BYPASSABLE_HOSTS = [
   /link-target\.net$/,
   /link-center\.net$/,
   /direct-link\.net$/,
-  /safelinku\.com$/,
-  /move2link\.com$/,
+  /work\.ink$/,
+  /workink\.com$/,
+  /lootlabs\.gg$/,
+  /lockr\.io$/,
+  /rekonise\.com$/,
+  /admaven\.com$/,
+  /admaven\.net$/,
+  /shortfly\.com$/,
+  /sub2unlock\.com$/,
   /sub4unlock\.com$/,
+  /boostellar\.com$/,
   /platoboost\.com$/,
 ]
+
+// Zapi bypass services to try in sequence.
+// Order matters: try the most likely match first, then fallbacks.
+const ZAPI_SERVICES = [
+  'linkvertise',
+  'safelinku',
+  'move2link',
+  'sub4unlock',
+  'platoboost',
+  // Additional fallback services that may work for various link types
+  'yandex',
+  'tpi-li',
+  'yasir252',
+]
+
+// Maximum number of Zapi API calls per resolution to conserve quota
+const MAX_BYPASS_ATTEMPTS = 4
 
 const bypassResolver: ResolverPlugin = {
   id: 'bypass',
@@ -41,11 +67,6 @@ const bypassResolver: ResolverPlugin = {
   category: 'key_system',
 
   async canHandle(url: string, ctx: ResolveContext): Promise<boolean> {
-    // Only attempt bypass when explicitly requested
-    if (!ctx.bypass) {
-      return false
-    }
-
     try {
       const hostname = new URL(url).hostname.toLowerCase()
       return BYPASSABLE_HOSTS.some((re) => re.test(hostname))
@@ -68,37 +89,54 @@ const bypassResolver: ResolverPlugin = {
       }
     }
 
-    const result = await resolveViaZapi(service, url)
-
-    if (result.finalUrl) {
-      return {
-        finalUrl: result.finalUrl,
-        hops: 1,
-        chain: [
-          {
-            url,
-            status: 200,
-            method: 'GET',
-            durationMs: 0,
-          },
-        ],
-        provider: {
-          id: `bypass-${service}`,
-          label: service.charAt(0).toUpperCase() + service.slice(1),
-          category: 'key_system',
-        },
-        safety: { verdict: 'clean', signals: result.signals },
-        needsManualStep: false,
-        confidence: result.confidence,
+    // Build ordered list: matching service first, then fallbacks
+    const servicesToTry: string[] = []
+    if (service) servicesToTry.push(service)
+    for (const s of ZAPI_SERVICES) {
+      if (s !== service && servicesToTry.length < MAX_BYPASS_ATTEMPTS) {
+        servicesToTry.push(s)
       }
     }
 
+    let lastError: string | null = null
+
+    for (const svc of servicesToTry) {
+      const result = await resolveViaZapi(svc, url)
+
+      // If we got a different final URL, bypass succeeded
+      if (result.finalUrl && result.finalUrl !== url) {
+        return {
+          finalUrl: result.finalUrl,
+          hops: 1,
+          chain: [
+            {
+              url,
+              status: 200,
+              method: 'GET',
+              durationMs: 0,
+            },
+          ],
+          provider: {
+            id: `bypass-${svc}`,
+            label: svc.charAt(0).toUpperCase() + svc.slice(1),
+            category: 'key_system',
+          },
+          safety: { verdict: 'clean', signals: result.signals },
+          needsManualStep: false,
+          confidence: result.confidence,
+        }
+      }
+
+      lastError = result.signals.join(', ')
+    }
+
+    // All bypass attempts failed
     return {
       finalUrl: null,
       hops: 0,
       chain: [],
       provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
-      safety: { verdict: 'unchecked', signals: result.signals },
+      safety: { verdict: 'unchecked', signals: lastError ? [lastError] : [] },
       needsManualStep: true,
       confidence: 0,
     }
