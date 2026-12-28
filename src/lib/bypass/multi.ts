@@ -53,6 +53,12 @@ const ZAPI_SERVICES = [
   'admave-bypass',
   'admave-resolve',
   'admave-unshorten',
+  'keylink',
+  'key-links',
+  'keylink',
+  'key-link',
+  'shortenurl',
+  'shorturl',
 ]
 
 // URLVanish does not require an API key for anonymous use (100 req/hour)
