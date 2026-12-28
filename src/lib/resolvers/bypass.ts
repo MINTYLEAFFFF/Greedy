@@ -5,22 +5,25 @@ import type {
   ResolveContext,
 } from './types'
 import { ssrfSafe } from '../ssrf'
-import { mapUrlToService, resolveViaZapi } from '../bypass/zapi'
+import { resolveViaMultipleBypass } from '../bypass/multi'
 
 /**
  * Bypass resolver plugin.
  *
  * Auto-detects when a URL is from a known shortener/ad-gate domain
  * (Linkvertise, Work.ink, LootLabs, Lockr, etc.) and attempts to bypass
- * it using Zapi's browser-based bypass APIs.
+ * it using a chain of free bypass APIs (Zapi, BypassAPI, URLVanish, ReefAPI).
  *
- * Chains multiple Zapi bypass services in sequence until one returns a
- * different final URL. Falls back to needsManualStep if all fail.
+ * If all bypass services fail (out of credits, errors, etc.), the plugin
+ * returns needsManualStep so the caller can present the raw chain to the user.
  *
- * Required env var: ZAPI_API_KEY (600 free calls/month on Zapi)
+ * Required env vars:
+ *   ZAPI_API_KEY     - from https://zapi.ink (600 free/month)
+ *   BYPASSAPI_KEY    - from https://bypassapi.com (25 free credits)
+ *   REEFAPI_KEY      - from https://reefapi.com (1000 free credits)
+ *   URLVANISH_API_KEY - from https://urlvanish.com (optional, works without key)
  */
 
-// Known shortener/ad-gate/key-system hostnames that trigger bypass
 const BYPASSABLE_HOSTS = [
   /linkvertise\.com$/,
   /linkvertise\.net$/,
@@ -42,24 +45,21 @@ const BYPASSABLE_HOSTS = [
   /sub4unlock\.com$/,
   /boostellar\.com$/,
   /platoboost\.com$/,
+  /aylink\.co$/,
+  /ay\.live$/,
+  /cpmlink\.co$/,
+  /cpmlink\.pro$/,
+  /adf\.ly$/,
+  /ouo\.io$/,
+  /ouo\.press$/,
+  /try2link\.com$/,
+  /gplinks\.co$/,
+  /gplinks\.in$/,
+  /bit\.ly$/,
+  /tinyurl\.com$/,
+  /cutt\.ly$/,
+  /shorte\.st$/,
 ]
-
-// Zapi bypass services to try in sequence.
-// Order matters: try the most likely match first, then fallbacks.
-const ZAPI_SERVICES = [
-  'linkvertise',
-  'safelinku',
-  'move2link',
-  'sub4unlock',
-  'platoboost',
-  // Additional fallback services that may work for various link types
-  'yandex',
-  'tpi-li',
-  'yasir252',
-]
-
-// Maximum number of Zapi API calls per resolution to conserve quota
-const MAX_BYPASS_ATTEMPTS = 4
 
 const bypassResolver: ResolverPlugin = {
   id: 'bypass',
@@ -76,58 +76,30 @@ const bypassResolver: ResolverPlugin = {
   },
 
   async resolve(url: string, ctx: ResolveContext): Promise<ResolverResult> {
-    const service = mapUrlToService(url)
-    if (!service) {
+    // Try multiple bypass services in sequence
+    const result = await resolveViaMultipleBypass(url)
+
+    if (result.finalUrl && result.finalUrl !== url) {
       return {
-        finalUrl: null,
-        hops: 0,
-        chain: [],
-        provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
-        safety: { verdict: 'unchecked', signals: [] },
-        needsManualStep: true,
-        confidence: 0,
-      }
-    }
-
-    // Build ordered list: matching service first, then fallbacks
-    const servicesToTry: string[] = []
-    if (service) servicesToTry.push(service)
-    for (const s of ZAPI_SERVICES) {
-      if (s !== service && servicesToTry.length < MAX_BYPASS_ATTEMPTS) {
-        servicesToTry.push(s)
-      }
-    }
-
-    let lastError: string | null = null
-
-    for (const svc of servicesToTry) {
-      const result = await resolveViaZapi(svc, url)
-
-      // If we got a different final URL, bypass succeeded
-      if (result.finalUrl && result.finalUrl !== url) {
-        return {
-          finalUrl: result.finalUrl,
-          hops: 1,
-          chain: [
-            {
-              url,
-              status: 200,
-              method: 'GET',
-              durationMs: 0,
-            },
-          ],
-          provider: {
-            id: `bypass-${svc}`,
-            label: svc.charAt(0).toUpperCase() + svc.slice(1),
-            category: 'key_system',
+        finalUrl: result.finalUrl,
+        hops: 1,
+        chain: [
+          {
+            url,
+            status: 200,
+            method: 'GET',
+            durationMs: 0,
           },
-          safety: { verdict: 'clean', signals: result.signals },
-          needsManualStep: false,
-          confidence: result.confidence,
-        }
+        ],
+        provider: {
+          id: `bypass-${result.service}`,
+          label: result.service.charAt(0).toUpperCase() + result.service.slice(1),
+          category: 'key_system',
+        },
+        safety: { verdict: 'clean', signals: result.signals },
+        needsManualStep: false,
+        confidence: result.confidence,
       }
-
-      lastError = result.signals.join(', ')
     }
 
     // All bypass attempts failed
@@ -136,7 +108,7 @@ const bypassResolver: ResolverPlugin = {
       hops: 0,
       chain: [],
       provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
-      safety: { verdict: 'unchecked', signals: lastError ? [lastError] : [] },
+      safety: { verdict: 'unchecked', signals: result.signals },
       needsManualStep: true,
       confidence: 0,
     }

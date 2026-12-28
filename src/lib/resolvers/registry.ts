@@ -5,8 +5,8 @@ import { metaRefreshResolver } from './metaRefresh'
 import { providerHintsResolver } from './providerHints'
 
 // Pipeline order:
-// 1. bypass — if bypass flag is set and URL matches a key system, call Zapi
-//    (when bypass=false, canHandle returns false so this is skipped)
+// 1. bypass — auto-detects shortener/ad-gate domains, chains multiple bypass
+//    APIs (Zapi → BypassAPI → URLVanish → ReefAPI) with failover between them
 // 2. httpRedirect — walk HTTP redirects (max 6 hops)
 // 3. metaRefresh — check HTML <meta refresh> / canonical
 // 4. providerHints — classify unknown providers as fallback
