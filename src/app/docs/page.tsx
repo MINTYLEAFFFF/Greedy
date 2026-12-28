@@ -47,7 +47,7 @@ export default function DocsPage() {
   return (
     <div className="min-h-screen p-4 md:p-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">API Docs<span className="text-violet-500"> • Greedy Resolver</span></h1>
+        <h1 className="text-3xl font-bold tracking-tight">API Docs<span className="text-violet-500"> • Greedy</span></h1>
         <p className="text-slate-400 mt-1">
           Programmatic access to link unshortening, redirect-chain inspection, and gate diagnostics.
         </p>
