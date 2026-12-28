@@ -1,23 +1,14 @@
-# local / build
-node_modules/
-dist/
-target/
-.vs/
-*.log
-*.tmp
-
-# do not commit third-party binaries or dumps
-*.exe
-*.dll
-*.zst
-*.bin
-*.7z
-*.zip
-
-# local analysis artifacts
-/tmp/
-ui-captures/
+node_modules
 .env
-
-# vendored sub-repo (manage separately)
-vendor/luau/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.log
+npm-debug.log*
+.next
+out
+dist
+*.db
+package-lock.json
+tsconfig.tsbuildinfo
