@@ -8,6 +8,7 @@ import { initDb, getDb, safeExecute } from '@/lib/db'
 const batchSchema = z.object({
   urls: z.array(z.string().url()).max(10),
   forceRefresh: z.boolean().optional().default(false),
+  bypass: z.boolean().optional().default(false),
 })
 
 const CONCURRENCY_CAP = 3
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
   await bootstrap()
   await initDb()
 
-  let body: { urls?: string[]; forceRefresh?: boolean }
+  let body: { urls?: string[]; forceRefresh?: boolean; bypass?: boolean }
   try {
     body = await request.json()
   } catch {
@@ -49,7 +50,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const { urls, forceRefresh } = parsed.data
+  const { urls, forceRefresh, bypass } = parsed.data
   const startTime = Date.now()
 
   // Process with concurrency cap
@@ -64,6 +65,7 @@ export async function POST(request: NextRequest) {
         try {
           const result = await runResolver(url, {
             forceRefresh,
+            bypass,
             signal: AbortSignal.timeout(30000),
           })
 

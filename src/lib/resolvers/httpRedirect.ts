@@ -4,6 +4,28 @@ import { ssrfSafe } from '../ssrf'
 const MAX_HOPS = 6
 const TOTAL_TIMEOUT_MS = 25000
 
+// Known key system / ad gate hostnames — when bypass is requested,
+// httpRedirect stops here and lets keyBypass take over.
+const KEY_SYSTEM_HOSTS = [
+  /linkvertise\.com/,
+  /linkvertise\.net/,
+  /work\.ink/,
+  /lootlabs\.gg/,
+  /lockr\.io/,
+  /rekonise\.com/,
+  /admaven\.com/,
+  /admaven\.net/,
+  /shortfly\.com/,
+  /sub2unlock\.com/,
+  /sub4unlock\.com/,
+  /boostellar\.com/,
+  /platoboost/,
+  /codex/,
+  /hydrogen/,
+  /trigon/,
+  /pandadevelopment/,
+]
+
 interface HopResult {
   url: string
   status: number
@@ -47,6 +69,12 @@ const httpRedirectResolver: ResolverPlugin = {
       if (hop.status >= 300 && hop.status < 400 && hop.location) {
         currentUrl = hop.location
         continue
+      }
+
+      // Got a 200 (or non-redirect). If bypass is requested and this looks
+      // like a key system gate page, stop and let keyBypass handle it.
+      if (ctx.bypass && hop.status === 200 && isKeySystemHost(hop.url)) {
+        return makeResult(chain, hop.url, 'needs_manual_step')
       }
 
       return makeResult(chain, hop.url, 'resolved')
@@ -131,6 +159,15 @@ async function walkHop(url: string, signal: AbortSignal): Promise<HopResult> {
   }
 
   return { url: finalUrl, status, method, durationMs: Date.now() - start, location }
+}
+
+function isKeySystemHost(urlString: string): boolean {
+  try {
+    const hostname = new URL(urlString).hostname
+    return KEY_SYSTEM_HOSTS.some((re) => re.test(hostname))
+  } catch {
+    return false
+  }
 }
 
 export { httpRedirectResolver }

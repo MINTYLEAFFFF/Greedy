@@ -1,9 +1,20 @@
 import { ResolverPlugin, ResolverResult, ResolveContext } from './types'
 import { httpRedirectResolver } from './httpRedirect'
+import { keyBypassResolver } from './keyBypass'
 import { metaRefreshResolver } from './metaRefresh'
 import { providerHintsResolver } from './providerHints'
 
-export const plugins: ResolverPlugin[] = [httpRedirectResolver, metaRefreshResolver, providerHintsResolver]
+// Pipeline order matters:
+// 1. httpRedirect — walk HTTP redirects (max 6 hops)
+// 2. keyBypass — if httpRedirect hits a key gate, attempt to bypass it
+// 3. metaRefresh — check HTML <meta refresh> / canonical
+// 4. providerHints — classify unknown providers as fallback
+export const plugins: ResolverPlugin[] = [
+  httpRedirectResolver,
+  keyBypassResolver,
+  metaRefreshResolver,
+  providerHintsResolver,
+]
 
 const MIN_CONFIDENCE = 0.5
 
@@ -27,10 +38,12 @@ export async function resolve(url: string, ctx: ResolveContext): Promise<Resolve
       continue
     }
 
-    if (result.confidence >= MIN_CONFIDENCE) {
+    // If a plugin successfully resolved (not needs_manual_step), return it immediately
+    if (!result.needsManualStep && result.confidence >= MIN_CONFIDENCE) {
       return result
     }
 
+    // Track the best non-success result for fallback
     if (!best || result.confidence > best.confidence) {
       best = result
     }

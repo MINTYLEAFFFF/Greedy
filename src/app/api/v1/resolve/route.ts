@@ -9,6 +9,7 @@ import { initDb, getDb, safeExecute } from '@/lib/db'
 const resolveSchema = z.object({
   url: z.string().url(),
   forceRefresh: z.boolean().optional().default(false),
+  bypass: z.boolean().optional().default(false),
 })
 
 export const dynamic = 'force-dynamic'
@@ -27,18 +28,19 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const url = searchParams.get('url')
   const forceRefresh = searchParams.get('forceRefresh') === 'true'
+  const bypass = searchParams.get('bypass') === 'true'
 
   if (!url) {
     return NextResponse.json({ error: 'url query parameter is required' }, { status: 400 })
   }
 
-  return handleResolve(url, forceRefresh, request)
+  return handleResolve(url, forceRefresh, bypass, request)
 }
 
 export async function POST(request: NextRequest) {
   await bootstrap()
 
-  let body: { url?: string; forceRefresh?: boolean }
+  let body: { url?: string; forceRefresh?: boolean; bypass?: boolean }
   try {
     body = await request.json()
   } catch {
@@ -50,10 +52,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'validation failed', details: parsed.error.flatten() }, { status: 400 })
   }
 
-  return handleResolve(parsed.data.url, parsed.data.forceRefresh, request)
+  return handleResolve(parsed.data.url, parsed.data.forceRefresh, parsed.data.bypass, request)
 }
 
-async function handleResolve(inputUrl: string, forceRefresh: boolean, request: NextRequest) {
+async function handleResolve(inputUrl: string, forceRefresh: boolean, bypass: boolean, request: NextRequest) {
   await initDb()
   const startTime = Date.now()
   const requestId = `req_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`
@@ -94,6 +96,7 @@ async function handleResolve(inputUrl: string, forceRefresh: boolean, request: N
   try {
     result = await runResolver(inputUrl, {
       forceRefresh: force,
+      bypass,
       signal: AbortSignal.timeout(30000),
     })
   } catch (err) {
