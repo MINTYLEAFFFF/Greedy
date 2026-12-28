@@ -1,5 +1,5 @@
 {
-  "name": "linkforge-resolver",
+  "name": "greedy-resolver",
   "version": "1.0.0",
   "private": true,
   "scripts": {

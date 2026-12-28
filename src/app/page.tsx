@@ -149,7 +149,7 @@ export default function Home() {
   return (
     <div className="min-h-screen p-4 md:p-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">LinkForge<span className="text-violet-500">Resolver</span></h1>
+        <h1 className="text-3xl font-bold tracking-tight">Greedy<span className="text-violet-500">Resolver</span></h1>
         <p className="text-slate-400 mt-1">
           Unshorten links, inspect redirect chains, and diagnose ad gates — safely.
         </p>
