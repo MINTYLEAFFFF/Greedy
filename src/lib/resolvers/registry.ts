@@ -5,13 +5,14 @@ import { metaRefreshResolver } from './metaRefresh'
 import { providerHintsResolver } from './providerHints'
 
 // Pipeline order:
-// 1. httpRedirect — walk HTTP redirects (max 6 hops)
-// 2. bypass — if bypass flag is set and URL matches a key system, call Zapi
+// 1. bypass — if bypass flag is set and URL matches a key system, call Zapi
+//    (when bypass=false, canHandle returns false so this is skipped)
+// 2. httpRedirect — walk HTTP redirects (max 6 hops)
 // 3. metaRefresh — check HTML <meta refresh> / canonical
 // 4. providerHints — classify unknown providers as fallback
 export const plugins: ResolverPlugin[] = [
-  httpRedirectResolver,
   bypassResolver,
+  httpRedirectResolver,
   metaRefreshResolver,
   providerHintsResolver,
 ]
