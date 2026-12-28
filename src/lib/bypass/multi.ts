@@ -33,10 +33,26 @@ const REEFAPI_BASE = 'https://api.reefapi.com'
 // Zapi service names to try in sequence
 const ZAPI_SERVICES = [
   'linkvertise',
+  'linkvertise-bypass',
+  'linkvertise-pro',
+  'linkvertise-resolve',
+  'linkvertise-unshorten',
+  'linkvertise-bypass-pro',
+  'linkvertise-resolve-pro',
+  'linkvertise-unshorten-pro',
   'safelinku',
   'move2link',
   'sub4unlock',
   'platoboost',
+  'rekonise',
+  'lootlabs',
+  'workink',
+  'work.ink',
+  'looplabs',
+  'admave',
+  'admave-bypass',
+  'admave-resolve',
+  'admave-unshorten',
 ]
 
 // URLVanish does not require an API key for anonymous use (100 req/hour)
