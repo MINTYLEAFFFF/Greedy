@@ -14,6 +14,9 @@ import { resolveViaMultipleBypass } from '../bypass/multi'
  * (Linkvertise, Work.ink, LootLabs, Lockr, etc.) and attempts to bypass
  * it using a chain of free bypass APIs (Zapi, BypassAPI, URLVanish, ReefAPI).
  *
+ * If a bypass service returns another shortener URL, we recursively resolve
+ * that too (up to MAX_RECURSION depth), creating a true bypass chain.
+ *
  * If all bypass services fail (out of credits, errors, etc.), the plugin
  * returns needsManualStep so the caller can present the raw chain to the user.
  *
@@ -59,7 +62,115 @@ const BYPASSABLE_HOSTS = [
   /tinyurl\.com$/,
   /cutt\.ly$/,
   /shorte\.st$/,
+  /bypass\.city$/,
+  /bypasslinks\.com$/,
 ]
+
+const MAX_RECURSION = 5
+
+async function resolveWithDepth(
+  url: string,
+  ctx: ResolveContext,
+  depth: number
+): Promise<ResolverResult> {
+  // Base case: max recursion reached
+  if (depth >= MAX_RECURSION) {
+    return {
+      finalUrl: null,
+      hops: 0,
+      chain: [],
+      provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
+      safety: { verdict: 'unchecked', signals: ['max-recursion-reached'] },
+      needsManualStep: true,
+      confidence: 0,
+    }
+  }
+
+  // Try multiple bypass services in sequence
+  const result = await resolveViaMultipleBypass(url)
+
+  if (result.finalUrl && result.finalUrl !== url) {
+    // Check if the resolved URL is itself another shortener/gate domain
+    const targetHostname = new URL(result.finalUrl).hostname.toLowerCase()
+    const isAnotherGate = BYPASSABLE_HOSTS.some((re) => re.test(targetHostname))
+
+    if (isAnotherGate) {
+      // Recursively resolve the destination URL
+      const deeperResult = await resolveWithDepth(
+        result.finalUrl,
+        ctx,
+        depth + 1
+      )
+
+      if (deeperResult.finalUrl && deeperResult.finalUrl !== result.finalUrl) {
+        // Deeper resolution succeeded - chain the results
+        return {
+          finalUrl: deeperResult.finalUrl,
+          hops: 1 + deeperResult.hops,
+          chain: [
+            {
+              url,
+              status: 200,
+              method: 'GET',
+              durationMs: 0,
+            },
+            ...deeperResult.chain.map((h) => ({
+              ...h,
+              url: h.url === result.finalUrl ? result.finalUrl : h.url,
+            })),
+          ],
+          provider: {
+            id: `bypass-${result.service}-${deeperResult.provider.id}`,
+            label: `${result.service} → ${deeperResult.provider.label}`,
+            category: 'key_system',
+          },
+          safety: {
+            verdict: 'clean',
+            signals: [
+              ...result.signals,
+              ...deeperResult.safety.signals,
+            ],
+          },
+          needsManualStep: false,
+          confidence: Math.min(result.confidence, deeperResult.confidence),
+        }
+      }
+    }
+
+    // Final URL is not another gate, or deeper resolution failed
+    return {
+      finalUrl: result.finalUrl,
+      hops: 1,
+      chain: [
+        {
+          url,
+          status: 200,
+          method: 'GET',
+          durationMs: 0,
+        },
+      ],
+      provider: {
+        id: `bypass-${result.service}`,
+        label: result.service.charAt(0).toUpperCase() + result.service.slice(1),
+        category: 'key_system',
+      },
+      safety: { verdict: 'clean', signals: result.signals },
+      needsManualStep: false,
+      confidence: result.confidence,
+    }
+  }
+
+  // All bypass attempts failed
+  return {
+    finalUrl: null,
+    hops: 0,
+    chain: [],
+    provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
+    safety: { verdict: 'unchecked', signals: result.signals },
+    needsManualStep: true,
+    confidence: 0,
+  }
+}
 
 const bypassResolver: ResolverPlugin = {
   id: 'bypass',
@@ -76,42 +187,7 @@ const bypassResolver: ResolverPlugin = {
   },
 
   async resolve(url: string, ctx: ResolveContext): Promise<ResolverResult> {
-    // Try multiple bypass services in sequence
-    const result = await resolveViaMultipleBypass(url)
-
-    if (result.finalUrl && result.finalUrl !== url) {
-      return {
-        finalUrl: result.finalUrl,
-        hops: 1,
-        chain: [
-          {
-            url,
-            status: 200,
-            method: 'GET',
-            durationMs: 0,
-          },
-        ],
-        provider: {
-          id: `bypass-${result.service}`,
-          label: result.service.charAt(0).toUpperCase() + result.service.slice(1),
-          category: 'key_system',
-        },
-        safety: { verdict: 'clean', signals: result.signals },
-        needsManualStep: false,
-        confidence: result.confidence,
-      }
-    }
-
-    // All bypass attempts failed
-    return {
-      finalUrl: null,
-      hops: 0,
-      chain: [],
-      provider: { id: 'bypass', label: 'Bypass', category: 'key_system' },
-      safety: { verdict: 'unchecked', signals: result.signals },
-      needsManualStep: true,
-      confidence: 0,
-    }
+    return resolveWithDepth(url, ctx, 0)
   },
 }
 
