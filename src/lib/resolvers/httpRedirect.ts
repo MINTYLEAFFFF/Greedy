@@ -71,10 +71,10 @@ const httpRedirectResolver: ResolverPlugin = {
         continue
       }
 
-      // Got a 200 (or non-redirect). If bypass is requested and this looks
+      // Got a 2xx (or non-redirect). If bypass is requested and this looks
       // like a key system gate page, stop and let keyBypass handle it.
       // Return null for finalUrl so the pipeline knows we haven't resolved yet.
-      if (ctx.bypass && hop.status === 200 && isKeySystemHost(hop.url)) {
+      if (ctx.bypass && hop.status >= 200 && hop.status < 300 && isKeySystemHost(hop.url)) {
         return makeResult(chain, null, 'needs_manual_step')
       }
 
