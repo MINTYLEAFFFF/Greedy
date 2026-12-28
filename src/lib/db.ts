@@ -19,10 +19,7 @@ export function getDb() {
 
 export async function safeExecute(db: ReturnType<typeof getDb>, sql: string, args?: Array<string | number | null>) {
   try {
-    const stmt: { sql: string; args?: Array<string | number | null> } = { sql }
-    if (args && args.length > 0) {
-      stmt.args = args
-    }
+    const stmt: { sql: string; args: Array<string | number | null> } = { sql, args: args ?? [] }
     return await db.execute(stmt)
   } catch (err) {
     console.error('DB execute error:', err)

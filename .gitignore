@@ -12,3 +12,6 @@ dist
 *.db
 package-lock.json
 tsconfig.tsbuildinfo
+
+.vercel
+.env*
