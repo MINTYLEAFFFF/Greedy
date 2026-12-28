@@ -59,6 +59,18 @@ const ZAPI_SERVICES = [
   'key-link',
   'shortenurl',
   'shorturl',
+  // Common shorteners / ad gates not already covered above
+  'adfly',
+  'ouo',
+  'bitly',
+  'tinyurl',
+  'shorte-st',
+  'bcvc',
+  'clicfly',
+  'adshort',
+  'earnshort',
+  'bypass-city',
+  'bypasslinks',
 ]
 
 // URLVanish does not require an API key for anonymous use (100 req/hour)
