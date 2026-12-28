@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
+import { Logo } from '@/components/Logo'
 
 type ResolverStatus = 'idle' | 'resolving' | 'done' | 'error'
 
@@ -74,11 +75,11 @@ const ZEN2_COLORS = {
   text: '#f5f5f5',
   textMuted: '#a3a3a3',
   textFaint: '#6b6b6b',
-  accent: '#10b981',
-  accentHover: '#34d399',
-  accentFg: '#050505',
+  accent: '#a855f7',
+  accentHover: '#c084fc',
+  accentFg: '#ffffff',
   danger: '#ff4747',
-  success: '#00dc82',
+  success: '#a855f7',
 }
 
 export default function Home() {
@@ -190,22 +191,24 @@ export default function Home() {
       {/* Ambient glow orbs (aurora) */}
       <div className="fixed inset-0 -z-10 pointer-events-none">
         <div
-          className="aurora-orb aurora-orb-green-1"
+          className="aurora-orb aurora-orb-purple-1"
           style={{
             top: '-10%',
             left: '20%',
             width: '600px',
             height: '600px',
+            background: 'radial-gradient(circle,#a855f72e,#0000 65%)',
             animation: '32s ease-in-out infinite aurora-float-1',
           }}
         />
         <div
-          className="aurora-orb aurora-orb-green-2"
+          className="aurora-orb aurora-orb-purple-2"
           style={{
             bottom: '-10%',
             right: '20%',
             width: '500px',
             height: '500px',
+            background: 'radial-gradient(circle,#a855f724,#0000 65%)',
             animation: '38s ease-in-out infinite aurora-float-2',
           }}
         />
@@ -216,6 +219,7 @@ export default function Home() {
             right: '10%',
             width: '400px',
             height: '400px',
+            background: 'radial-gradient(circle,#22d3ee1a,#0000 65%)',
             animation: '44s ease-in-out infinite aurora-float-3',
           }}
         />
@@ -232,16 +236,9 @@ export default function Home() {
             >
               <div
                 className="flex h-8 w-8 items-center justify-center"
-                style={{ boxShadow: '0 0 10px rgba(16,185,129,0.55)' }}
+                style={{ boxShadow: '0 0 10px rgba(168,85,247,0.7)' }}
               >
-                <img
-                  alt="Greedy logo"
-                  width={24}
-                  height={24}
-                  decoding="async"
-                  className="transition-filter duration-200 group-hover:drop-shadow-[0_0_15px_rgba(16,185,129,0.7)]"
-                  src="/logo.svg"
-                />
+                <Logo />
               </div>
               <span
                 className="font-display text-[15px] font-semibold tracking-tight"
@@ -434,7 +431,7 @@ export default function Home() {
                   className="mt-1 block text-zen2-accent [text-shadow:none] sm:[text-shadow:var(--zen2-text-glow-accent)]"
                   style={{
                     color: ZEN2_COLORS.accent,
-                    textShadow: '0 0 32px rgba(16,185,129,0.45)',
+                    textShadow: '0 0 32px rgba(168,85,247,0.45)',
                   }}
                 >
                   Get to the link.
@@ -477,7 +474,7 @@ export default function Home() {
                         backgroundColor: ZEN2_COLORS.accent,
                         color: ZEN2_COLORS.accentFg,
                         borderRadius: '12px',
-                        boxShadow: '0 0 24px rgba(16,185,129,0.2)',
+                        boxShadow: '0 0 24px rgba(168,85,247,0.2)',
                       }}
                     >
                       {resolverStatus === 'resolving' ? (
@@ -654,14 +651,7 @@ export default function Home() {
                 style={{ color: ZEN2_COLORS.text }}
               >
                 <div className="flex h-8 w-8 items-center justify-center">
-                  <img
-                    alt="Greedy logo"
-                    width={24}
-                    height={24}
-                    decoding="async"
-                    className="transition-filter duration-200 group-hover:drop-shadow-[0_0_15px_rgba(16,185,129,0.7)]"
-                    src="/logo.svg"
-                  />
+                  <Logo />
                 </div>
                 <span
                   className="font-display text-[15px] font-semibold tracking-tight"

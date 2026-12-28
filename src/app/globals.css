@@ -19,20 +19,20 @@
     --zen2-text: #f5f5f5;
     --zen2-text-muted: #a3a3a3;
     --zen2-text-faint: #6b6b6b;
-    --zen2-accent: #10b981;
-    --zen2-accent-hover: #34d399;
-    --zen2-accent-fg: #050505;
+    --zen2-accent: #a855f7;
+    --zen2-accent-hover: #c084fc;
+    --zen2-accent-fg: #ffffff;
     --zen2-danger: #ff4747;
-    --zen2-success: #00dc82;
+    --zen2-success: #a855f7;
 
     --zen2-glow-sm: 0 0 12px #ffffff29;
     --zen2-glow: 0 0 24px #ffffff40;
     --zen2-glow-lg: 0 0 48px #ffffff4d, 0 0 96px #ffffff1f;
     --zen2-text-glow: 0 0 32px #ffffff59;
-    --zen2-glow-accent-sm: 0 0 12px #10b98140;
-    --zen2-glow-accent: 0 0 24px #10b98159;
-    --zen2-glow-accent-lg: 0 0 48px #10b98166, 0 0 96px #10b98126;
-    --zen2-text-glow-accent: 0 0 32px #10b98173;
+    --zen2-glow-accent-sm: 0 0 12px #a855f740;
+    --zen2-glow-accent: 0 0 24px #a855f759;
+    --zen2-glow-accent-lg: 0 0 48px #a855f766, 0 0 96px #a855f726;
+    --zen2-text-glow-accent: 0 0 32px #a855f773;
   }
 
   body {
