@@ -30,6 +30,10 @@ const BYPASSAPI_BASE = 'https://bypassapi.com'
 const URLVANISH_BASE = 'https://api.urlvanish.com'
 const REEFAPI_BASE = 'https://api.reefapi.com'
 
+// Set to true once Zapi returns 401/402 on any service — all Zapi services
+// share the same API key, so further attempts would fail identically.
+let zapiExhausted = false
+
 // Zapi service names to try in sequence
 const ZAPI_SERVICES = [
   'linkvertise',
@@ -99,6 +103,9 @@ async function tryZapi(service: string, url: string): Promise<BypassResult | nul
     if (!res.ok) {
       // 402 = out of credits, 401 = bad key, 429 = rate limited
       if (res.status === 402 || res.status === 401 || res.status === 429) {
+        if (res.status === 401 || res.status === 402) {
+          zapiExhausted = true
+        }
         return null // Skip to next service
       }
       return null
@@ -292,8 +299,11 @@ async function tryReefAPI(url: string): Promise<BypassResult | null> {
 export async function resolveViaMultipleBypass(
   url: string
 ): Promise<BypassResult> {
+  zapiExhausted = false
+
   // Phase 1: Try Zapi services (multiple services per API key)
   for (const service of ZAPI_SERVICES) {
+    if (zapiExhausted) break
     const result = await tryZapi(service, url)
     if (result) return result
   }

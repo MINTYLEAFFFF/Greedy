@@ -89,7 +89,11 @@ async function resolveWithDepth(
   // Try multiple bypass services in sequence
   const result = await resolveViaMultipleBypass(url)
 
-  if (result.finalUrl && result.finalUrl !== url) {
+  if (
+    result.finalUrl &&
+    result.finalUrl !== url &&
+    !isSameDomainBypass(url, result.finalUrl)
+  ) {
     // Check if the resolved URL is itself another shortener/gate domain
     const targetHostname = new URL(result.finalUrl).hostname.toLowerCase()
     const isAnotherGate = BYPASSABLE_HOSTS.some((re) => re.test(targetHostname))
@@ -169,6 +173,26 @@ async function resolveWithDepth(
     safety: { verdict: 'unchecked', signals: result.signals },
     needsManualStep: true,
     confidence: 0,
+  }
+}
+
+/**
+ * Reject bypass results that point back to the input's own domain.
+ *
+ * A stealth browser scraping an ad-gate page may return the gate's own logo,
+ * stylesheet, or other asset URL instead of the real destination (e.g.
+ * Linkvertise's logo on linkvertise.com). Those are not valid bypasses.
+ */
+function isSameDomainBypass(inputUrl: string, finalUrl: string): boolean {
+  try {
+    const targetHostname = new URL(finalUrl).hostname.toLowerCase()
+    const inputHostname = new URL(inputUrl).hostname.toLowerCase()
+    return (
+      targetHostname === inputHostname ||
+      targetHostname.endsWith('.' + inputHostname)
+    )
+  } catch {
+    return false
   }
 }
 
